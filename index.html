@@ -21,8 +21,9 @@
   <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body>
-  <!-- Ambient Floating Aura Blobs -->
+  <!-- Ambient Floating Aura Blobs + Web3 Spatial Perspective Grid -->
   <div class="aura-blobs" aria-hidden="true">
+    <div class="spatial-grid"></div>
     <div class="aura-blob blob-1"></div>
     <div class="aura-blob blob-2"></div>
     <div class="aura-blob blob-3"></div>
@@ -63,14 +64,20 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#philosophy">追贝哲学</a></li>
-        <li><a href="#playground">心动实验室</a></li>
+        <li><a href="#philosophy">追贝宣言</a></li>
+        <li><a href="#playground">6大实验室</a></li>
+        <li><a href="#candyjar">糖果情话罐</a></li>
         <li><a href="#studio">火漆情书</a></li>
-        <li><a href="#wall">双向奔赴墙</a></li>
-        <li><a href="#scenarios">恋爱场景</a></li>
+        <li><a href="#bucketlist">恋爱清单</a></li>
+        <li><a href="#wall">拍立得墙</a></li>
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="space-entry-pill" id="openSpaceNavBtn" data-cursor="私有空间">
+          <span>🔐</span>
+          <span class="space-entry-label">私有情侣空间</span>
+        </button>
+
         <button type="button" class="sweet-meter-pill" id="sweetMeterBtn" title="互动提升心动甜度，集满100%解锁流星告白雨" data-cursor="甜度值">
           <span>💗</span>
           <span class="sweet-meter-label">甜度</span>
@@ -96,11 +103,13 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <a href="#philosophy">🍓 追贝哲学 · Woo Baby</a>
-    <a href="#playground">🎡 心动实验室（扭蛋/告白/刮刮乐）</a>
+    <button type="button" class="drawer-space-btn" id="openSpaceDrawerBtn">🔐 进入私有情侣密码空间</button>
+    <a href="#philosophy">🍓 追贝哲学与恋爱手账</a>
+    <a href="#playground">🎡 6 大心动实验室（扭蛋/转盘/钢琴/测试）</a>
+    <a href="#candyjar">🍬 心动糖果罐 &amp; 情话灵感库</a>
     <a href="#studio">💌 3D 火漆情书工坊</a>
+    <a href="#bucketlist">✅ 恋爱 16 件小事打卡清单</a>
     <a href="#wall">📌 双向奔赴拍立得墙</a>
-    <a href="#scenarios">✨ 恋爱场景图鉴</a>
   </div>
 
   <main id="top">
@@ -130,26 +139,32 @@
           </p>
 
           <div class="hero-cta-row">
-            <a href="#playground" class="btn-jelly" data-cursor="去玩呀">
-              <span>进入心动实验室</span>
+            <button type="button" class="btn-jelly" id="openSpaceHeroBtn" data-cursor="进秘密基地">
+              <span>🔐 进入私有情侣空间</span>
+            </button>
+            <a href="#playground" class="btn-cream" data-cursor="去玩呀">
+              <span>6 大心动实验室</span>
               <span aria-hidden="true">✨</span>
             </a>
             <a href="#studio" class="btn-cream" data-cursor="写情书">
-              <span>封印专属追贝信</span>
+              <span>封印追贝火漆信</span>
               <span aria-hidden="true">💌</span>
             </a>
           </div>
 
           <div class="hero-stats">
-            <div class="hero-stat">
+            <div class="hero-stat glass-pod">
+              <span class="pod-label">SUGAR INDEX</span>
               <strong>520%</strong>
               <span>全糖偏爱浓度</span>
             </div>
-            <div class="hero-stat">
+            <div class="hero-stat glass-pod">
+              <span class="pod-label">HEART SYNC</span>
               <strong>131.4</strong>
               <span>同频心跳峰值 BPM</span>
             </div>
-            <div class="hero-stat">
+            <div class="hero-stat glass-pod">
+              <span class="pod-label">LIVE SPARKS</span>
               <strong id="heroInteractCount">0</strong>
               <span>本次心动冒泡次数</span>
             </div>
@@ -158,13 +173,20 @@
 
         <!-- Right Interactive 3D Stage Card -->
         <div class="hero-stage">
-          <div class="stage-card" id="heroStageCard">
+          <div class="stage-card spotlight-card" id="heroStageCard">
             <div class="stage-header-bar">
-              <span>✦ 双人心跳共鸣仪</span>
+              <span class="stage-live-badge"><span class="live-ping"></span>WOO-SPACE · 双人心跳共鸣仪</span>
               <span class="bpm-chip">
                 <span class="bpm-dot"></span>
                 <span id="bpmReadout">72.0</span> BPM
               </span>
+            </div>
+
+            <!-- Reactive Heartbeat Waveform Bars -->
+            <div class="bpm-visualizer" id="bpmVisualizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
             </div>
 
             <!-- Interactive Long-Press Resonance Arena -->
@@ -256,7 +278,7 @@
         </div>
 
         <div class="philosophy-grid">
-          <article class="woo-card reveal" data-tone="rose" data-pop="悄悄看你第 99 次 👀" data-cursor="点开悄悄话">
+          <article class="woo-card spotlight-card reveal" data-tone="rose" data-wm="W" data-pop="悄悄看你第 99 次 👀" data-cursor="点开悄悄话">
             <span class="woo-bubble-toast">悄悄看你第 99 次 👀</span>
             <div class="woo-card-letter">W</div>
             <span class="woo-card-tag">Whisper · 悄悄心动</span>
@@ -268,7 +290,7 @@
             </div>
           </article>
 
-          <article class="woo-card reveal reveal-delay-1" data-tone="peach" data-pop="引力锁定：只围着你转 🪐" data-cursor="触发引力">
+          <article class="woo-card spotlight-card reveal reveal-delay-1" data-tone="peach" data-wm="O" data-pop="引力锁定：只围着你转 🪐" data-cursor="触发引力">
             <span class="woo-bubble-toast">引力锁定：只围着你转 🪐</span>
             <div class="woo-card-letter">O</div>
             <span class="woo-card-tag">Orbit · 双向引力</span>
@@ -280,7 +302,7 @@
             </div>
           </article>
 
-          <article class="woo-card reveal reveal-delay-2" data-tone="berry" data-pop="仪式感烟花已绽放 🎆" data-cursor="放烟花">
+          <article class="woo-card spotlight-card reveal reveal-delay-2" data-tone="berry" data-wm="O" data-pop="仪式感烟花已绽放 🎆" data-cursor="放烟花">
             <span class="woo-bubble-toast">仪式感烟花已绽放 🎆</span>
             <div class="woo-card-letter">O</div>
             <span class="woo-card-tag">Overture · 仪式序曲</span>
@@ -292,7 +314,7 @@
             </div>
           </article>
 
-          <article class="woo-card reveal reveal-delay-3" data-tone="gold" data-pop="今天也要把宝贝宠上天 👑" data-cursor="摸摸头">
+          <article class="woo-card spotlight-card reveal reveal-delay-3" data-tone="gold" data-wm="B" data-pop="今天也要把宝贝宠上天 👑" data-cursor="摸摸头">
             <span class="woo-bubble-toast">今天也要把宝贝宠上天 👑</span>
             <div class="woo-card-letter">B</div>
             <span class="woo-card-tag">Baby · 满格偏爱</span>
@@ -304,19 +326,93 @@
             </div>
           </article>
         </div>
+
+        <!-- Rich Editorial Manifesto & 100-Day Romance Timeline Bento -->
+        <div class="manifesto-bento reveal">
+          <div class="manifesto-editorial spotlight-card">
+            <span class="woo-card-tag">EDITORIAL · 追贝品牌序言</span>
+            <h3 class="manifesto-heading">为什么浪漫需要一个<span class="accent-word">会呼吸的空间</span>？</h3>
+            <div class="manifesto-prose">
+              <p>
+                快节奏的聊天框里，人们习惯用三个字结束一天：“早点睡”、“多喝水”、“在干嘛”。但真正的喜欢从来不是例行公事，而是你在便利店看见一盒草莓牛奶时，第一反应想拍照发给 TA 的冲动；是明明刚挂断电话，却还想把未说完的小心事折成纸飞机递过去。
+              </p>
+              <p>
+                我们创立 <strong>woobb.com（追贝 · Woo Baby）</strong>，就是想把这种细腻、热烈又带着一点羞涩的“追求感”长久保存下来。<strong>Woo</strong> 是永不敷衍的主动奔赴，<strong>Baby</strong> 是被捧在掌心的安心与偏爱。恋爱不该只在表白那天灿烂，而该在每一个普通的周二傍晚、雨天和睡前，都有一处可以一起点开、一起发笑的甜蜜游乐场。
+              </p>
+            </div>
+
+            <blockquote class="manifesto-quote">
+              “世界很吵，消息很多，但只要打开 Woobb，这里的每一颗糖、每一段八音盒旋律和每一封火漆信，都只为你一个人冒泡。”
+            </blockquote>
+
+            <div class="manifesto-pledges">
+              <div class="pledge-item">
+                <strong>01 · 拒绝尬聊模板</strong>
+                <span>每句情话与约会提案都像手写便签一样自然真实，发给 TA 不尴尬、只脸红。</span>
+              </div>
+              <div class="pledge-item">
+                <strong>02 · 指尖可触的仪式感</strong>
+                <span>把刮刮乐、火漆印章、钢琴和转盘搬进网页，隔着屏幕也能一起玩出默契。</span>
+              </div>
+              <div class="pledge-item">
+                <strong>03 · 把偏爱存成礼物</strong>
+                <span>专属链接拆信、高清明信片导出与本地打卡清单，让每次心动都有迹可循。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-card spotlight-card">
+            <div class="timeline-top">
+              <div>
+                <span class="woo-card-tag">LOVE JOURNEY · 100 天心动升温手账</span>
+                <h3 style="font-family:var(--font-display); font-size:1.48rem; margin-top:4px;">点选你们此刻的恋爱章节</h3>
+              </div>
+              <span class="timeline-badge" id="timelineStageBadge">CHAPTER 01</span>
+            </div>
+
+            <div class="timeline-stepper" id="timelineStepper" role="tablist" aria-label="恋爱升温阶段">
+              <button type="button" class="step-pill active" data-step="0">Day 01 · 初次试探</button>
+              <button type="button" class="step-pill" data-step="1">Day 14 · 晚安同频</button>
+              <button type="button" class="step-pill" data-step="2">Day 30 · 明目偏爱</button>
+              <button type="button" class="step-pill" data-step="3">Day 99 · 烟火日常</button>
+              <button type="button" class="step-pill" data-step="4">Day ∞ · 永远热恋</button>
+            </div>
+
+            <div class="timeline-story-panel" id="timelineStoryPanel">
+              <div class="timeline-story-head">
+                <span class="timeline-emoji" id="timelineEmoji">🫧</span>
+                <div>
+                  <h4 id="timelineTitle">Day 01 · 从“刚好路过”到“其实我是专门找你”</h4>
+                  <small id="timelineSub">关键词：轻试探 · 制造共同话题 · 零压力邀约</small>
+                </div>
+              </div>
+              <p class="timeline-story-body" id="timelineBody">
+                暧昧最上头的瞬间，是两个人都假装镇定，却悄悄在输入框里删删改改五分钟。这个阶段不需要沉重的承诺，只需要一次轻松有趣的契机——比如一起拧一颗约会扭蛋，或者测测彼此的恋爱默契度，把“我想约你”藏进一场游戏里。
+              </p>
+              <div class="timeline-dialogue">
+                <div class="chat-bubble left" id="timelineChatA">“我刚在追贝抽到一张傍晚吃草莓甜筒的约会票，系统说缺一位搭档 🍓”</div>
+                <div class="chat-bubble right" id="timelineChatB">“这么巧？那我勉为其难帮系统完成任务好啦 💗”</div>
+              </div>
+              <div class="timeline-tip-row">
+                <span id="timelineTip">💡 追贝建议：先用「约会扭蛋机」或「双人默契测试」自然破冰！</span>
+                <button type="button" class="btn-cream timeline-jump-btn" id="timelineJumpBtn">直达推荐玩法 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Chapter 3: Heartbeat Playground (3 Playable Romance Mini-Apps)
+         Chapter 3: Heartbeat Playground (6 Playable Romance Mini-Apps)
          ==================================================================== -->
     <section id="playground">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">🎡 SWEET PLAYGROUND · 恋爱互动游乐场</span>
-          <h2 class="section-title">不只是好看，更是<span class="accent-word">此刻就能玩</span>的恋爱神器</h2>
+          <span class="section-eyebrow">🎡 SWEET PLAYGROUND · 6 大恋爱互动游乐场</span>
+          <h2 class="section-title">不只是好看，更是<span class="accent-word">此刻就能一起玩</span>的 6 款恋爱神器</h2>
           <p class="section-subtitle">
-            和喜欢的人窝在一起，或者隔着屏幕截图发给 TA —— 三款高糖互动玩具随时待命。
+            约会决策、表白试探、默契测试、真心话转盘、草莓钢琴与暗语翻译 —— 从暧昧破冰到热恋撒糖全覆盖。
           </p>
         </div>
 
@@ -329,6 +425,15 @@
           </button>
           <button type="button" class="play-tab-btn" role="tab" aria-selected="false" data-tab="coupons" data-cursor="刮刮乐">
             <span class="tab-ico">🧋</span><span class="tab-txt">甜度 &amp; 刮刮乐</span>
+          </button>
+          <button type="button" class="play-tab-btn" role="tab" aria-selected="false" data-tab="quiz" data-cursor="默契测验">
+            <span class="tab-ico">🃏</span><span class="tab-txt">双人默契快问</span>
+          </button>
+          <button type="button" class="play-tab-btn" role="tab" aria-selected="false" data-tab="wheel" data-cursor="幸运转盘">
+            <span class="tab-ico">🎡</span><span class="tab-txt">真心话大转盘</span>
+          </button>
+          <button type="button" class="play-tab-btn" role="tab" aria-selected="false" data-tab="piano" data-cursor="弹钢琴">
+            <span class="tab-ico">🎹</span><span class="tab-txt">钢琴 &amp; 草莓暗语</span>
           </button>
         </div>
 
@@ -554,6 +659,205 @@
             </div>
           </div>
         </div>
+
+        <!-- Panel 4: Couple Telepathy Quiz (双人默契快问快答) -->
+        <div class="playground-panel" id="panel-quiz" role="tabpanel">
+          <div class="quiz-layout">
+            <div class="quiz-main" id="quizQuestionBox">
+              <div class="quiz-progress-row">
+                <span class="woo-card-tag" id="quizStepTag">ROUND 1 / 5 · 默契感应中</span>
+                <div class="quiz-bar"><span class="quiz-bar-fill" id="quizBarFill" style="width:20%;"></span></div>
+              </div>
+              <h3 class="quiz-question" id="quizQuestionTitle">下雨天原本计划好的户外约会突然泡汤了，你们最可能？</h3>
+              <p class="quiz-hint" id="quizQuestionHint">选出最像你们（或你最心动）的答案，完成后解锁专属追贝恋爱人格报告。</p>
+              <div class="quiz-options" id="quizOptions"></div>
+            </div>
+
+            <div class="quiz-result-card" id="quizResultBox" hidden>
+              <span class="section-eyebrow" style="margin-bottom:10px;">✨ 追贝恋爱人格诊断报告</span>
+              <div class="quiz-result-score" id="quizResultScore">99.6%</div>
+              <h3 class="quiz-result-title" id="quizResultTitle">🍓 草莓气泡型 · 灵魂同频恋人</h3>
+              <p class="quiz-result-desc" id="quizResultDesc"></p>
+              <div class="quiz-result-traits" id="quizResultTraits"></div>
+              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:14px;">
+                <button type="button" class="btn-jelly" id="quizToLetterBtn" data-cursor="写进情书">把这份报告写进火漆情书 💌</button>
+                <button type="button" class="btn-cream" id="quizRestartBtn" data-cursor="重测">再测一次 ↻</button>
+              </div>
+            </div>
+
+            <aside class="quiz-side-guide">
+              <span class="woo-card-tag">HOW TO PLAY · 双人玩法说明</span>
+              <h4>怎么玩最上头？</h4>
+              <p>两个人背靠背或视频连麦，轮流念出屏幕上的 5 道恋爱场景题。如果选了同一个答案，就立刻击掌或发一颗爱心；如果选了不同答案，正好借机听听对方心里最真实的浪漫幻想！</p>
+              <ul class="quiz-tips-list">
+                <li>💗 每选一题，心动甜度都会自动飙升</li>
+                <li>🎀 5 题结束生成 4 种专属恋爱化学反应报告</li>
+                <li>💌 支持一键将诊断结果装入专属追贝火漆信</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Panel 5: Romance Spin Wheel (糖果真心话 / 甜蜜大冒险转盘) -->
+        <div class="playground-panel" id="panel-wheel" role="tabpanel">
+          <div class="wheel-layout">
+            <div class="wheel-stage">
+              <div class="wheel-pointer" aria-hidden="true">▼</div>
+              <canvas id="romanceWheelCanvas" width="360" height="360" aria-label="追贝糖果幸运转盘"></canvas>
+              <button type="button" class="wheel-center-btn" id="wheelSpinBtn" data-cursor="转起来!">GO!</button>
+            </div>
+
+            <div class="wheel-info">
+              <div class="wheel-mode-switch" id="wheelModeSwitch">
+                <button type="button" class="mood-pill active" data-wheel-mode="truth">💬 甜蜜真心话（8 题）</button>
+                <button type="button" class="mood-pill" data-wheel-mode="dare">🎯 心动大冒险（8 题）</button>
+              </div>
+
+              <div class="wheel-result-card" id="wheelResultCard">
+                <span class="woo-card-tag" id="wheelModeBadge">TRUTH · 甜蜜真心话</span>
+                <h3 class="wheel-result-title" id="wheelResultTitle">点一下转盘中央的 GO! 开始今晚的心动挑战 ✨</h3>
+                <p class="wheel-result-desc" id="wheelResultDesc">
+                  不管是刚刚在一起的新鲜热恋，还是相伴已久的老夫老妻，一场带着笑声的真心话大冒险，总能让空气重新冒出粉红色泡泡。
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
+                  <button type="button" class="btn-jelly" id="wheelSpinActionBtn" data-cursor="立刻开转">转动糖果幸运盘 🎡</button>
+                  <button type="button" class="btn-cream" id="wheelCopyBtn" data-cursor="复制题目">复制这题考考 TA 📋</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 6: Strawberry Piano Music Box & Secret Love Cipher -->
+        <div class="playground-panel" id="panel-piano" role="tabpanel">
+          <div class="piano-cipher-grid">
+            <!-- Left: Playable 8-Key Strawberry Glass Piano -->
+            <div class="piano-box">
+              <div class="piano-head">
+                <div>
+                  <span class="woo-card-tag">MELODY PAD · 指尖草莓八音盒</span>
+                  <h3>给 TA 弹一段会发光的旋律</h3>
+                </div>
+                <span class="piano-kb-hint">支持点击或键盘 A–K 演奏</span>
+              </div>
+
+              <div class="piano-keys" id="pianoKeys" role="group" aria-label="八音盒琴键">
+                <button type="button" class="piano-key" data-note="0" data-key="a"><strong>Do</strong><span>A</span></button>
+                <button type="button" class="piano-key" data-note="1" data-key="s"><strong>Re</strong><span>S</span></button>
+                <button type="button" class="piano-key" data-note="2" data-key="d"><strong>Mi</strong><span>D</span></button>
+                <button type="button" class="piano-key" data-note="3" data-key="f"><strong>Fa</strong><span>F</span></button>
+                <button type="button" class="piano-key" data-note="4" data-key="g"><strong>Sol</strong><span>G</span></button>
+                <button type="button" class="piano-key" data-note="5" data-key="h"><strong>La</strong><span>H</span></button>
+                <button type="button" class="piano-key" data-note="6" data-key="j"><strong>Si</strong><span>J</span></button>
+                <button type="button" class="piano-key" data-note="7" data-key="k"><strong>Do+</strong><span>K</span></button>
+              </div>
+
+              <div class="piano-demos">
+                <button type="button" class="mood-pill" data-demo="star">✨ 自动弹奏《小星星偏爱版》</button>
+                <button type="button" class="mood-pill" data-demo="sunset">🌅 自动弹奏《橘子晚霞》</button>
+                <button type="button" class="mood-pill" data-demo="waltz">💗 自动弹奏《心跳圆舞曲》</button>
+              </div>
+              <p class="piano-lyric-bar" id="pianoLyricBar">🎵 轻触任意粉晶琴键，每次发声都会为你洒下一颗糖心音符~</p>
+            </div>
+
+            <!-- Right: Strawberry Emoji Love Cipher Translator -->
+            <div class="cipher-box">
+              <span class="woo-card-tag">LOVE CIPHER · 草莓密语翻译器</span>
+              <h3>把不好意思直说的话，加密成甜系暗语发微信</h3>
+              <p style="font-size:0.88rem; color:var(--ink-secondary);">
+                输入一句情话点“加密”，发给 TA 一串只有你们懂的草莓星光暗语；把收到的暗语粘贴进来点“解密”，立刻揭晓真心话！
+              </p>
+
+              <textarea id="cipherPlainInput" class="field-textarea" style="min-height:82px;" placeholder="输入你想悄悄说的话，例如：今晚好想见你，想抱抱你~">今晚好想见你，想把全世界的草莓都分你一半</textarea>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="btn-jelly" id="cipherEncodeBtn" style="padding:10px 18px; font-size:0.88rem;">加密成草莓暗语 🍓</button>
+                <button type="button" class="btn-cream" id="cipherDecodeBtn" style="padding:10px 18px; font-size:0.88rem;">解密下方暗语 🔓</button>
+                <button type="button" class="btn-cream" id="cipherCopyBtn" style="padding:10px 16px; font-size:0.88rem;">复制暗语 📋</button>
+              </div>
+              <textarea id="cipherCodeOutput" class="field-textarea" style="min-height:76px; font-size:0.9rem;" placeholder="加密后的草莓密语会出现在这里，也可以直接粘贴 TA 发来的暗语来解密..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         NEW Chapter 3.5: Candy Jar Fortune + Categorized Love Quote Library
+         ==================================================================== -->
+    <section id="candyjar">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">🍬 CANDY FORTUNE &amp; QUOTES · 心动糖果罐与情话手账</span>
+          <h2 class="section-title">摇一颗<span class="accent-word">今日追贝上上签</span>，带走一句高甜情话</h2>
+          <p class="section-subtitle">
+            不知道今天跟 TA 聊什么？晃一晃糖果罐抽一张恋爱好运签，或从五大情绪分类里挑一句不油腻的温柔文案直接复制发送。
+          </p>
+        </div>
+
+        <div class="candy-quote-grid">
+          <!-- Left: Interactive Shakeable Glass Candy Jar -->
+          <div class="candy-jar-card spotlight-card reveal">
+            <div class="jar-visual" id="candyJarVisual" role="button" tabindex="0" aria-label="点击摇晃糖果罐抽今日恋爱签" data-cursor="摇一摇!">
+              <div class="jar-lid"></div>
+              <div class="jar-glass">
+                <span class="jar-candy" style="left:16%; bottom:12%; background:#ff6b95;">🍓</span>
+                <span class="jar-candy" style="left:44%; bottom:10%; background:#ffd166;">🍋</span>
+                <span class="jar-candy" style="left:68%; bottom:14%; background:#ff9a76;">🍑</span>
+                <span class="jar-candy" style="left:26%; bottom:40%; background:#dcd0ff;">🫐</span>
+                <span class="jar-candy" style="left:55%; bottom:38%; background:#9ee7cf;">🍈</span>
+                <span class="jar-candy" style="left:38%; bottom:64%; background:#ff8fab;">💗</span>
+              </div>
+            </div>
+
+            <div class="fortune-slip" id="fortuneSlip">
+              <div class="fortune-top">
+                <span id="fortuneRank">✦ 上上签 · 满糖偏爱</span>
+                <span id="fortuneColor">幸运色：草莓奶油粉</span>
+              </div>
+              <h3 id="fortuneTitle">「宜：主动发一句想你，忌：口是心非」</h3>
+              <p id="fortuneVerse">今天的晚风偏甜，主动靠近的那一步会被 TA 稳稳接住。发一张你此刻眼前看见的天空或饮品，顺便补一句“看到这个就想到你”。</p>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+                <button type="button" class="btn-jelly" id="shakeJarBtn" style="padding:11px 22px; font-size:0.9rem;">摇晃糖果罐 · 抽新签 🍬</button>
+                <button type="button" class="btn-cream" id="copyFortuneBtn" style="padding:11px 18px; font-size:0.88rem;">复制今日签文 📋</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 5-Category Editorial Love Quote Library -->
+          <div class="quotes-library-card spotlight-card reveal reveal-delay-1">
+            <div class="quotes-lib-head">
+              <div>
+                <span class="woo-card-tag">QUOTE ARCHIVE · 25 句高质感甜系情话库</span>
+                <h3 style="font-family:var(--font-display); font-size:1.52rem; margin-top:4px;">按此刻心情，挑一句发给你的宝贝</h3>
+              </div>
+              <span class="quote-counter" id="quoteCounter">1 / 5</span>
+            </div>
+
+            <div class="quote-cat-pills" id="quoteCatPills">
+              <button type="button" class="mood-pill active" data-qcat="goodnight">🌙 睡前晚安</button>
+              <button type="button" class="mood-pill" data-qcat="direct">💘 直球偏爱</button>
+              <button type="button" class="mood-pill" data-qcat="flirt">🫧 暧昧拉扯</button>
+              <button type="button" class="mood-pill" data-qcat="miss">✈️ 异地想念</button>
+              <button type="button" class="mood-pill" data-qcat="coax">🧸 哄人特供</button>
+            </div>
+
+            <div class="quote-showcase" id="quoteShowcase">
+              <p class="quote-main-text" id="quoteMainText">“月亮打烊了，但我想你的开关忘关了。晚安我的小贝，明天睁眼第一个想见的人还是你。”</p>
+              <p class="quote-scene-note" id="quoteSceneNote">适用场景：睡前聊完天准备说晚安，补发这一句让 TA 笑着入睡。</p>
+            </div>
+
+            <div class="quote-controls">
+              <div style="display:flex; gap:10px;">
+                <button type="button" class="btn-cream" id="prevQuoteBtn" style="padding:10px 18px; font-size:0.88rem;">← 上一句</button>
+                <button type="button" class="btn-cream" id="nextQuoteBtn" style="padding:10px 18px; font-size:0.88rem;">下一句 →</button>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-jelly" id="copyQuoteBtn" style="padding:10px 20px; font-size:0.88rem;">一键复制发给 TA 📋</button>
+                <button type="button" class="btn-cream" id="quoteToLetterBtn" style="padding:10px 16px; font-size:0.88rem;">写入火漆信 💌</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -659,6 +963,50 @@
     </section>
 
     <!-- ====================================================================
+         NEW Chapter 4.5: Interactive Couple Bucket List (恋爱 16 件浪漫小事)
+         ==================================================================== -->
+    <section id="bucketlist">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">✅ COUPLE BUCKET LIST · 追贝恋爱小事打卡清单</span>
+          <h2 class="section-title">想和你一起完成的 <span class="accent-word">16 件浪漫小事</span></h2>
+          <p class="section-subtitle">
+            点亮你们已经完成的每一件小事，进度会自动保存在本机；也可以把只属于你们的下一个约定写进清单里。
+          </p>
+        </div>
+
+        <div class="bucket-toolbar reveal">
+          <div class="bucket-progress-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <strong>💞 恋爱进度档案</strong>
+              <span id="bucketProgressText" style="color:var(--rose-deep); font-weight:800;">已完成 3 / 16 件</span>
+            </div>
+            <div class="bucket-progress-track">
+              <span class="bucket-progress-fill" id="bucketProgressFill" style="width:18%;"></span>
+            </div>
+          </div>
+
+          <div class="bucket-filters" id="bucketFilters">
+            <button type="button" class="mood-pill active" data-bcat="all">🌈 全部</button>
+            <button type="button" class="mood-pill" data-bcat="daily">🍓 甜蜜日常</button>
+            <button type="button" class="mood-pill" data-bcat="ritual">✨ 仪式浪漫</button>
+            <button type="button" class="mood-pill" data-bcat="night">🌙 深夜治愈</button>
+            <button type="button" class="mood-pill" data-bcat="travel">✈️ 远方约定</button>
+          </div>
+
+          <form class="bucket-add-form" id="bucketAddForm">
+            <input type="text" id="bucketAddInput" placeholder="添加一件我们想一起做的小事..." maxlength="34" required />
+            <button type="submit" class="btn-jelly" style="padding:9px 16px; font-size:0.84rem; white-space:nowrap;">加入清单 +</button>
+          </form>
+        </div>
+
+        <div class="bucket-grid reveal" id="bucketGrid">
+          <!-- Populated interactively via JS with localStorage persistence -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          Chapter 5: Interactive Draggable Polaroid & Sticky Note Wall
          ==================================================================== -->
     <section id="wall">
@@ -701,28 +1049,28 @@
         </div>
 
         <div class="scenarios-grid">
-          <article class="scenario-card reveal" data-jump-tab="gacha" data-jump-target="#playground" data-cursor="去试探">
+          <article class="scenario-card spotlight-card reveal" data-jump-tab="gacha" data-jump-target="#playground" data-cursor="去试探">
             <span class="scenario-num">01</span>
             <h3>暧昧拉扯期</h3>
             <p>想约 TA 出去又怕显得太刻意？一起拧一次“约会扭蛋机”，让命运替你开口邀约。</p>
             <span class="scenario-link">打开约会扭蛋机 →</span>
           </article>
 
-          <article class="scenario-card reveal reveal-delay-1" data-jump-tab="confess" data-jump-target="#playground" data-cursor="去表白">
+          <article class="scenario-card spotlight-card reveal reveal-delay-1" data-jump-tab="confess" data-jump-target="#playground" data-cursor="去表白">
             <span class="scenario-num">02</span>
             <h3>表白高光日</h3>
             <p>把真心话写进逃跑拒绝按钮或 3D 火漆信里，用最甜的笑意接住对方脸红的那一秒。</p>
             <span class="scenario-link">启动逃跑拒绝告白台 →</span>
           </article>
 
-          <article class="scenario-card reveal reveal-delay-2" data-jump-tab="coupons" data-jump-target="#playground" data-cursor="去撒糖">
+          <article class="scenario-card spotlight-card reveal reveal-delay-2" data-jump-tab="coupons" data-jump-target="#playground" data-cursor="去撒糖">
             <span class="scenario-num">03</span>
             <h3>热恋日常中</h3>
             <p>闹小情绪或者纠结周末去哪？掏出一张玫瑰金刮刮乐哄好券，瞬间把空气变成草莓味。</p>
             <span class="scenario-link">刮开宠爱兑换券 →</span>
           </article>
 
-          <article class="scenario-card reveal reveal-delay-3" data-jump-target="#studio" data-cursor="写封信">
+          <article class="scenario-card spotlight-card reveal reveal-delay-3" data-jump-target="#studio" data-cursor="写封信">
             <span class="scenario-num">04</span>
             <h3>纪念日与异地恋</h3>
             <p>即便隔着城市与屏幕，同频心跳共鸣与带链接的追贝火漆信，也能把偏爱完整递到眼前。</p>
@@ -810,15 +1158,225 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       Full-Screen Private Couple Space Overlay (Supabase Realtime + Local Demo)
+       ====================================================================== -->
+  <div class="couple-space-overlay" id="coupleSpaceOverlay" role="dialog" aria-modal="true" aria-labelledby="spaceGateTitle" hidden>
+    <div class="space-shell">
+      <div class="space-topbar">
+        <button type="button" class="btn-cream space-back-btn" id="closeSpaceBtn">← 返回 Woobb 主站</button>
+        <div class="space-mode-pill" id="spaceBackendBadge">
+          <span class="live-ping"></span>
+          <span id="spaceBackendText">🧪 本地模拟模式 · 填 2 行配置秒连 Supabase 云端</span>
+        </div>
+      </div>
+
+      <!-- STATE A: Romantic Password Gate -->
+      <div class="space-gate-view" id="spaceGateView">
+        <div class="space-gate-intro">
+          <span class="section-eyebrow">🔐 WOOBB PRIVATE COUPLE SPACE</span>
+          <h2 id="spaceGateTitle" class="space-gate-title">输入你们的专属暗号与密码，<br />推开<span class="accent-word">只属于两个人</span>的门</h2>
+          <p class="space-gate-desc">
+            在这里没有陌生人、没有朋友圈压力。你可以和 TA 约定一个专属房间号与密码（比如相识纪念日），两部手机同步记录恋爱天数、实时心情、隔空想你戳一戳、私密纸条墙与共同清单。
+          </p>
+          <div class="space-gate-features">
+            <div class="gate-feat"><span>🛡️</span><div><strong>密码加密锁死隐私</strong><small>基于 Supabase pgcrypto 哈希与 RLS，无密码绝对无法读取</small></div></div>
+            <div class="gate-feat"><span>⚡</span><div><strong>跨手机实时心动推送</strong><small>一点“想你了”，对方屏幕立刻飘起草莓爱心雨</small></div></div>
+            <div class="gate-feat"><span>🔗</span><div><strong>安全邀请链接</strong><small>链接只带房间暗号不带密码，安全发微信给 TA</small></div></div>
+          </div>
+          <button type="button" class="btn-cream" id="tryDemoSpaceBtn" style="margin-top:8px;">
+            ✨ 懒得填表？点我一键进入示例情侣空间体验
+          </button>
+        </div>
+
+        <div class="space-gate-card">
+          <div class="gate-tabs" role="tablist">
+            <button type="button" class="gate-tab active" data-gate-tab="enter" role="tab" aria-selected="true">🔓 密码进入空间</button>
+            <button type="button" class="gate-tab" data-gate-tab="create" role="tab" aria-selected="false">✨ 创建专属空间</button>
+          </div>
+
+          <div class="space-alert" id="spaceGateAlert" hidden role="alert"></div>
+
+          <!-- Form 1: Enter Existing Room -->
+          <form class="gate-form" id="enterSpaceForm">
+            <div class="field-group">
+              <label for="enterRoomCode">房间暗号（例：520小贝屋 / woobb-love）</label>
+              <input type="text" id="enterRoomCode" class="field-input" placeholder="输入你们约定的房间暗号" required maxlength="32" autocomplete="off" />
+            </div>
+            <div class="field-group">
+              <label for="enterRoomPass">私有解锁密码</label>
+              <input type="password" id="enterRoomPass" class="field-input" placeholder="输入你们的专属密码（至少 4 位）" required minlength="4" maxlength="40" />
+            </div>
+            <div class="field-group">
+              <label>进入后我的身份</label>
+              <div class="role-toggle-row" id="enterRoleGroup">
+                <button type="button" class="mood-pill active" data-role="a">🍓 左边主角（创建者）</button>
+                <button type="button" class="mood-pill" data-role="b">🍑 右边主角（我的宝贝）</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-jelly" style="width:100%; margin-top:6px;">
+              <span>🔓 解锁进入我们的私有空间</span>
+            </button>
+          </form>
+
+          <!-- Form 2: Create New Room -->
+          <form class="gate-form" id="createSpaceForm" hidden>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="createRoomCode">设置房间暗号</label>
+                <input type="text" id="createRoomCode" class="field-input" placeholder="例：520小贝屋" required minlength="2" maxlength="32" />
+              </div>
+              <div class="field-group">
+                <label for="createRoomPass">设置私有密码</label>
+                <input type="password" id="createRoomPass" class="field-input" placeholder="至少 4 位，如纪念日" required minlength="4" maxlength="40" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="createPartnerA">我的昵称（左边主角）</label>
+                <input type="text" id="createPartnerA" class="field-input" value="小追" required maxlength="16" />
+              </div>
+              <div class="field-group">
+                <label for="createPartnerB">TA 的昵称（右边宝贝）</label>
+                <input type="text" id="createPartnerB" class="field-input" value="小贝" required maxlength="16" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="createStartDate">在一起的日期（用于计算恋爱天数）</label>
+              <input type="date" id="createStartDate" class="field-input" required />
+            </div>
+            <button type="submit" class="btn-jelly" style="width:100%; margin-top:6px;">
+              <span>💖 创建并开启我们的私有空间</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- STATE B: Unlocked Private Couple Sanctuary Dashboard -->
+      <div class="space-dash-view" id="spaceDashView" hidden>
+        <div class="space-dash-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h2 class="space-couple-title" id="dashCoupleTitle">小追 ♥ 小贝 的私有空间</h2>
+              <span class="space-room-tag" id="dashRoomTag">#woobb-520</span>
+            </div>
+            <p class="space-whoami" id="dashWhoAmI">当前身份：🍓 小追（点击右侧可随时切换）</p>
+          </div>
+          <div class="space-dash-actions">
+            <button type="button" class="btn-cream space-sm-btn" id="copyInviteBtn">🔗 复制邀请链接</button>
+            <button type="button" class="btn-cream space-sm-btn" id="switchRoleBtn">👤 切换身份</button>
+            <button type="button" class="btn-cream space-sm-btn" id="refreshSpaceBtn">🔄 同步最新</button>
+            <button type="button" class="btn-cream space-sm-btn" id="lockSpaceBtn">🔒 锁门离开</button>
+          </div>
+        </div>
+
+        <!-- Top 3 Widescreen Telemetry Pods -->
+        <div class="space-pods-grid">
+          <!-- Pod 1: Live Relationship Timer -->
+          <div class="space-pod">
+            <span class="woo-card-tag">LOVE COUNTER · 相爱纪念计时</span>
+            <div class="love-days-big"><span id="dashLoveDays">520</span><small>天</small></div>
+            <div class="love-hms" id="dashLoveHMS">00 时 00 分 00 秒</div>
+            <p class="love-milestone" id="dashNextMilestone">距下一个百日纪念还有 80 天 ✨</p>
+          </div>
+
+          <!-- Pod 2: Dual Live Mood Status -->
+          <div class="space-pod">
+            <span class="woo-card-tag">LIVE MOOD · 双人此刻状态</span>
+            <div class="mood-duo-row">
+              <div class="mood-person">
+                <strong id="dashNameA">小追</strong>
+                <span class="mood-bubble" id="dashMoodA">🍓 正在想你</span>
+              </div>
+              <span class="mood-heart-mid">💗</span>
+              <div class="mood-person">
+                <strong id="dashNameB">小贝</strong>
+                <span class="mood-bubble" id="dashMoodB">✨ 心情超甜</span>
+              </div>
+            </div>
+            <div class="mood-picker-row" id="spaceMoodPicker" aria-label="更新我的实时心情">
+              <button type="button" class="mood-mini-btn" data-mood="🍓 正在想你">🍓 正在想你</button>
+              <button type="button" class="mood-mini-btn" data-mood="🧋 喝奶茶中">🧋 喝奶茶</button>
+              <button type="button" class="mood-mini-btn" data-mood="🥺 求抱抱">🥺 求抱抱</button>
+              <button type="button" class="mood-mini-btn" data-mood="🌙 准备睡觉">🌙 准备睡</button>
+              <button type="button" class="mood-mini-btn" data-mood="💻 认真搬砖">💻 搬砖中</button>
+              <button type="button" class="mood-mini-btn" data-mood="✨ 超级开心">✨ 超开心</button>
+            </div>
+          </div>
+
+          <!-- Pod 3: Real-Time "Miss You" Ping Button -->
+          <div class="space-pod space-ping-pod">
+            <span class="woo-card-tag">HEARTBEAT PING · 隔空实时互动</span>
+            <button type="button" class="btn-jelly space-ping-btn" id="sendLovePingBtn">
+              <span>💗 隔空戳一戳 · 好想你！</span>
+            </button>
+            <p class="ping-count-text">累计互相想念 <strong id="dashPingCount">1</strong> 次 · 点击即刻同步给 TA</p>
+          </div>
+        </div>
+
+        <!-- Main 2-Column Private Workspace -->
+        <div class="space-main-grid">
+          <!-- Left: Private Synced Message Wall -->
+          <div class="space-panel">
+            <div class="space-panel-head">
+              <h3>💌 我们的私密纸条墙</h3>
+              <span id="dashMsgCount" class="quote-counter">0 条</span>
+            </div>
+
+            <form class="space-msg-form" id="spaceMsgForm">
+              <div class="space-kind-row" id="spaceKindRow">
+                <button type="button" class="mood-pill active" data-kind="note" data-emoji="💌">💌 悄悄话</button>
+                <button type="button" class="mood-pill" data-kind="note" data-emoji="🍓">🍓 今日报备</button>
+                <button type="button" class="mood-pill" data-kind="wish" data-emoji="🌟">🌟 许个小愿</button>
+              </div>
+              <div class="space-msg-input-row">
+                <input type="text" id="spaceMsgInput" class="field-input" placeholder="写一张只有你们能看到的私密纸条..." maxlength="220" required />
+                <button type="submit" class="btn-jelly" style="padding:11px 22px; white-space:nowrap;">发送纸条 ✨</button>
+              </div>
+            </form>
+
+            <div class="space-msg-list" id="spaceMsgList"></div>
+          </div>
+
+          <!-- Right: Private Synced Couple Checklist -->
+          <div class="space-panel">
+            <div class="space-panel-head">
+              <h3>✅ 私有双人约定清单</h3>
+              <span id="dashTodoCount" class="quote-counter">0 / 0</span>
+            </div>
+
+            <form class="space-todo-form" id="spaceTodoForm">
+              <input type="text" id="spaceTodoInput" class="field-input" placeholder="记下一件想和 TA 一起完成的事..." maxlength="56" required />
+              <button type="submit" class="btn-jelly" style="padding:10px 16px; font-size:0.86rem; white-space:nowrap;">添加 +</button>
+            </form>
+
+            <div class="space-todo-list" id="spaceTodoList"></div>
+          </div>
+        </div>
+
+        <!-- Local Demo Hint Banner (Hidden automatically once Supabase config is filled) -->
+        <div class="space-demo-guide" id="spaceDemoGuide">
+          <span>💡 当前为<strong>本地模拟演示模式</strong>（刷新不丢失，但仅保存在本机）。想要两部手机真正隔空同步？只需打开项目里的 <code>SUPABASE_GUIDE.md</code>，3 分钟粘贴一次 SQL 并填入 <code>scripts/supabase-config.js</code> 中的 2 行密钥即可免费开启 Supabase 实时云同步！</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Secret 100% Sweetness Celebration Banner -->
   <div class="sweet-celebration-banner" id="sweetBanner" role="status" aria-live="polite">
     <span>🌠</span>
     <span id="sweetBannerText">甜度已满 100%！触发「满级偏爱·流星告白雨」✨</span>
   </div>
 
-  <!-- Scripts (Pure Modular Vanilla JS — Zero External Runtime Dependencies) -->
+  <!-- Optional Official Supabase JS SDK (Only used when supabase-config.js has keys; works offline cleanly!) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
+  <!-- Scripts (Pure Modular Vanilla JS) -->
+  <script src="scripts/supabase-config.js"></script>
   <script src="scripts/audio.js"></script>
   <script src="scripts/canvas-fx.js"></script>
   <script src="scripts/app.js"></script>
+  <script src="scripts/expansion.js"></script>
+  <script src="scripts/couple-space.js"></script>
 </body>
 </html>
