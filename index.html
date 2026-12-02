@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff0f4" />
+  <title>Woobb · 追贝 (Woo Baby) — 甜系恋爱心动互动空间 | woobb.com</title>
+  <meta name="description" content="Woobb 追贝 (Woo Baby)：专属于恋爱与心动场景的全动画高交互甜系浪漫体验页。双人心跳共鸣、约会扭蛋机、逃跑拒绝告白台、520%甜度奶茶与刮刮乐宠爱券、可分享3D火漆情书工坊。" />
+  <meta property="og:title" content="Woobb · 追贝 (Woo Baby) — 把每一秒心动，酿成给你的甜" />
+  <meta property="og:description" content="打开属于两个人的甜系互动空间：约会扭蛋机、心动情书封印、双人心跳共鸣。" />
+  <meta property="og:url" content="https://woobb.com" />
+
+  <!-- Graceful Web Fonts (Optional CDN with crisp local fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+SC:wght@400;500;700;900&family=Quicksand:wght@500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+
+  <!-- Inline SVG Heart Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5c8a'/%3E%3Cstop offset='1' stop-color='%23ff9a76'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='20' fill='url(%23g)'/%3E%3Cpath d='M32 48s-15-9.4-15-20.2C17 21.8 21.5 18 26.4 18c3.1 0 4.6 1.7 5.6 3.2 1-1.5 2.5-3.2 5.6-3.2 4.9 0 9.4 3.8 9.4 9.8C47 38.6 32 48 32 48z' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Ambient Floating Aura Blobs -->
+  <div class="aura-blobs" aria-hidden="true">
+    <div class="aura-blob blob-1"></div>
+    <div class="aura-blob blob-2"></div>
+    <div class="aura-blob blob-3"></div>
+  </div>
+
+  <!-- Heartbeat Resonance Vignette -->
+  <div class="heartbeat-vignette" id="heartbeatVignette" aria-hidden="true"></div>
+
+  <!-- Full-Screen Interactive Particle & Confetti Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Magnetic Sweet Cursor (Desktop Only) -->
+  <div class="sweet-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="sweet-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Entrance Preloader Ritual -->
+  <div class="preloader" id="preloader" aria-label="正在开启追贝心动世界">
+    <div class="preloader-seal"><span>W</span></div>
+    <p class="preloader-text">WOOBB · 正在派送今日份偏爱...</p>
+    <div class="preloader-bar"><div class="preloader-fill"></div></div>
+  </div>
+
+  <!-- Floating Glass Navigation -->
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="主导航">
+      <a href="#top" class="brand-logo" data-cursor="回顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21s-7.4-4.7-9.6-9.2C.6 8.1 2.7 4 6.8 4c2.2 0 3.9 1.2 5.2 2.8C13.3 5.2 15 4 17.2 4c4.1 0 6.2 4.1 4.4 7.8C19.4 16.3 12 21 12 21z"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-en" aria-label="Woobb">
+            <span>W</span><span>o</span><span>o</span><span>b</span><span>b</span>
+          </span>
+          <span class="brand-cn">追贝</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#philosophy">追贝哲学</a></li>
+        <li><a href="#playground">心动实验室</a></li>
+        <li><a href="#studio">火漆情书</a></li>
+        <li><a href="#wall">双向奔赴墙</a></li>
+        <li><a href="#scenarios">恋爱场景</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="sweet-meter-pill" id="sweetMeterBtn" title="互动提升心动甜度，集满100%解锁流星告白雨" data-cursor="甜度值">
+          <span>💗</span>
+          <span class="sweet-meter-label">甜度</span>
+          <span class="sweet-meter-bar"><span class="sweet-meter-fill" id="sweetMeterFill"></span></span>
+          <span id="sweetMeterVal">12%</span>
+        </button>
+
+        <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="false" data-cursor="八音盒">
+          <span class="vinyl-disc" aria-hidden="true"></span>
+          <span id="soundToggleText">心动音效</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#philosophy">🍓 追贝哲学 · Woo Baby</a>
+    <a href="#playground">🎡 心动实验室（扭蛋/告白/刮刮乐）</a>
+    <a href="#studio">💌 3D 火漆情书工坊</a>
+    <a href="#wall">📌 双向奔赴拍立得墙</a>
+    <a href="#scenarios">✨ 恋爱场景图鉴</a>
+  </div>
+
+  <main id="top">
+    <!-- ====================================================================
+         Chapter 1: Hero Stage + Dual-Heartbeat Resonance Orb
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="hero-pill-dot">♥</span>
+            <span>woobb.com · Woo Baby 恋爱心动实验室</span>
+          </div>
+
+          <h1 class="hero-title">
+            把每一秒心动，<br />
+            都酿成<span class="brand-highlight">追贝</span>的甜
+          </h1>
+
+          <div class="hero-dynamic-line" aria-live="polite">
+            <span id="heroTypedText">Woo Baby — 追逐你，宠爱你，偏爱明目张胆</span>
+            <span class="typing-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-desc">
+            <strong>Woobb（追贝）</strong>源自 <em>Woo Baby</em> —— 不是敷衍的一句“在吗”，而是把每一次试探、邀约、撒娇与表白，做成指尖一触就冒泡的草莓奶油仪式感。现在就可以玩起来，还能直接封印链接发给你的 TA。
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#playground" class="btn-jelly" data-cursor="去玩呀">
+              <span>进入心动实验室</span>
+              <span aria-hidden="true">✨</span>
+            </a>
+            <a href="#studio" class="btn-cream" data-cursor="写情书">
+              <span>封印专属追贝信</span>
+              <span aria-hidden="true">💌</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>520%</strong>
+              <span>全糖偏爱浓度</span>
+            </div>
+            <div class="hero-stat">
+              <strong>131.4</strong>
+              <span>同频心跳峰值 BPM</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="heroInteractCount">0</strong>
+              <span>本次心动冒泡次数</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Stage Card -->
+        <div class="hero-stage">
+          <div class="stage-card" id="heroStageCard">
+            <div class="stage-header-bar">
+              <span>✦ 双人心跳共鸣仪</span>
+              <span class="bpm-chip">
+                <span class="bpm-dot"></span>
+                <span id="bpmReadout">72.0</span> BPM
+              </span>
+            </div>
+
+            <!-- Interactive Long-Press Resonance Arena -->
+            <div class="resonance-arena" id="resonanceArena">
+              <div class="orbit-ring"></div>
+              <div class="orbit-ring ring-2"></div>
+
+              <!-- Dynamic SVG Silk Thread connecting 追 & 贝 -->
+              <svg class="red-thread-svg" viewBox="0 0 380 280" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff5c8a" />
+                    <stop offset="100%" stop-color="#ff9a76" />
+                  </linearGradient>
+                </defs>
+                <path id="silkThreadPath" d="M 48 72 Q 190 140 332 208" fill="none" stroke="url(#roseGrad)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.72" />
+              </svg>
+
+              <div class="twin-orb orb-woo" aria-label="追">追</div>
+              <div class="twin-orb orb-baby" aria-label="贝">贝</div>
+
+              <button type="button" class="heart-crystal-btn" id="heartCrystalBtn" data-cursor="长按同频" aria-label="长按触发双人心跳共鸣">
+                <svg class="crystal-progress-ring" viewBox="0 0 146 146">
+                  <circle cx="73" cy="73" r="68"></circle>
+                  <circle class="progress-arc" id="crystalProgressArc" cx="73" cy="73" r="68"></circle>
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="heart-crystal-label" id="crystalLabel">长按同频</span>
+              </button>
+            </div>
+
+            <div class="resonance-whisper" id="resonanceWhisper">
+              按住中间的心动水晶，把“追”和“贝”拉到一起 💗
+            </div>
+
+            <!-- Clickable Cute Floating Stickers -->
+            <div class="sticker-dock">
+              <button type="button" class="floating-sticker sticker-ticket" data-sticker-msg="✈️ 下一班心动航班：直飞你的心里，不接受改签！" data-cursor="点我">
+                <span>🎫</span>
+                <span>目的地：你的心里</span>
+              </button>
+              <button type="button" class="floating-sticker sticker-macaron" data-sticker-msg="🍓 今日草莓奶油补给已送达，记得按时想我~" data-cursor="吃一口">
+                <span>🍓</span>
+                <span>草莓全糖特调</span>
+              </button>
+              <button type="button" class="floating-sticker sticker-tag" data-sticker-msg="✨ Woo Baby 认证：你是全宇宙最偏爱的那一个！" data-cursor="贴贴">
+                <span>💌</span>
+                <span>Woo Baby 认证</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Gift-Wrap Ribbon Marquee -->
+    <div class="ribbon-marquee-wrap" aria-hidden="true">
+      <div class="ribbon-track">
+        <div class="ribbon-inner" id="ribbonInner">
+          <span>WOO BABY · 追贝</span><span class="ribbon-sep">♥</span>
+          <span>偏爱要明目张胆</span><span class="ribbon-sep">✦</span>
+          <span>WOOBB.COM ROMANCE LAB</span><span class="ribbon-sep">🍓</span>
+          <span>日落与你我都想私藏</span><span class="ribbon-sep">♥</span>
+          <span>520% SUGAR LEVEL</span><span class="ribbon-sep">✦</span>
+          <span>把日常过成发光的情书</span><span class="ribbon-sep">💌</span>
+          <span>WOO BABY · 追贝</span><span class="ribbon-sep">♥</span>
+          <span>偏爱要明目张胆</span><span class="ribbon-sep">✦</span>
+          <span>WOOBB.COM ROMANCE LAB</span><span class="ribbon-sep">🍓</span>
+          <span>日落与你我都想私藏</span><span class="ribbon-sep">♥</span>
+          <span>520% SUGAR LEVEL</span><span class="ribbon-sep">✦</span>
+          <span>把日常过成发光的情书</span><span class="ribbon-sep">💌</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         Chapter 2: Woo Philosophy (4 Interactive Squish Cards)
+         ==================================================================== -->
+    <section id="philosophy">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">✦ WOO BABY SPIRIT · 品牌内核</span>
+          <h2 class="section-title">为什么叫 <span class="accent-word">Woobb 追贝</span>？</h2>
+          <p class="section-subtitle">
+            每一张卡片里都藏着一句只给恋爱中人的小心思，点一点它们，解锁追贝四重奏。
+          </p>
+        </div>
+
+        <div class="philosophy-grid">
+          <article class="woo-card reveal" data-tone="rose" data-pop="悄悄看你第 99 次 👀" data-cursor="点开悄悄话">
+            <span class="woo-bubble-toast">悄悄看你第 99 次 👀</span>
+            <div class="woo-card-letter">W</div>
+            <span class="woo-card-tag">Whisper · 悄悄心动</span>
+            <h3>把不好意思说的话，变成会发光的糖</h3>
+            <p>暧昧期最动人的是欲言又止。用轻巧的小互动替你开口，让试探变得像草莓气泡水一样自然。</p>
+            <div class="woo-card-interactive">
+              <span>轻点收听心动回响</span>
+              <span>💗 +8%</span>
+            </div>
+          </article>
+
+          <article class="woo-card reveal reveal-delay-1" data-tone="peach" data-pop="引力锁定：只围着你转 🪐" data-cursor="触发引力">
+            <span class="woo-bubble-toast">引力锁定：只围着你转 🪐</span>
+            <div class="woo-card-letter">O</div>
+            <span class="woo-card-tag">Orbit · 双向引力</span>
+            <h3>不是单向奔赴，而是两颗糖的互相靠近</h3>
+            <p>从“我追你”到“我们一起甜”，每一次长按同频、每一次盖章约定，都在让彼此的轨道靠得更近。</p>
+            <div class="woo-card-interactive">
+              <span>点我拉近彼此距离</span>
+              <span>🍑 +8%</span>
+            </div>
+          </article>
+
+          <article class="woo-card reveal reveal-delay-2" data-tone="berry" data-pop="仪式感烟花已绽放 🎆" data-cursor="放烟花">
+            <span class="woo-bubble-toast">仪式感烟花已绽放 🎆</span>
+            <div class="woo-card-letter">O</div>
+            <span class="woo-card-tag">Overture · 仪式序曲</span>
+            <h3>给平凡的周二傍晚，加上火漆与彩带</h3>
+            <p>不必等情人节才浪漫。随机抽一张约会票、刮一张抱抱兑换券，每天都能成为纪念日。</p>
+            <div class="woo-card-interactive">
+              <span>点我放一场掌心烟花</span>
+              <span>🎀 +8%</span>
+            </div>
+          </article>
+
+          <article class="woo-card reveal reveal-delay-3" data-tone="gold" data-pop="今天也要把宝贝宠上天 👑" data-cursor="摸摸头">
+            <span class="woo-bubble-toast">今天也要把宝贝宠上天 👑</span>
+            <div class="woo-card-letter">B</div>
+            <span class="woo-card-tag">Baby · 满格偏爱</span>
+            <h3>在 Woobb 里，你永远是可以撒娇的小宝贝</h3>
+            <p>无论在一起 7 天还是 7 年，永远保留追你那天的认真与热烈 —— Woo Baby, every single day.</p>
+            <div class="woo-card-interactive">
+              <span>摸摸头领取今日偏爱</span>
+              <span>🍯 +8%</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Chapter 3: Heartbeat Playground (3 Playable Romance Mini-Apps)
+         ==================================================================== -->
+    <section id="playground">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">🎡 SWEET PLAYGROUND · 恋爱互动游乐场</span>
+          <h2 class="section-title">不只是好看，更是<span class="accent-word">此刻就能玩</span>的恋爱神器</h2>
+          <p class="section-subtitle">
+            和喜欢的人窝在一起，或者隔着屏幕截图发给 TA —— 三款高糖互动玩具随时待命。
+          </p>
+        </div>
+
+        <div class="playground-tabs reveal" role="tablist" aria-label="互动玩具切换">
+          <button type="button" class="play-tab-btn active" role="tab" aria-selected="true" data-tab="gacha" data-cursor="扭蛋机">
+            <span class="tab-ico">🎰</span><span class="tab-txt">约会扭蛋机</span>
+          </button>
+          <button type="button" class="play-tab-btn" role="tab" aria-selected="false" data-tab="confess" data-cursor="告白台">
+            <span class="tab-ico">🙈</span><span class="tab-txt">逃跑拒绝告白</span>
+          </button>
+          <button type="button" class="play-tab-btn" role="tab" aria-selected="false" data-tab="coupons" data-cursor="刮刮乐">
+            <span class="tab-ico">🧋</span><span class="tab-txt">甜度 &amp; 刮刮乐</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Date Gacha Capsule Machine -->
+        <div class="playground-panel active" id="panel-gacha" role="tabpanel">
+          <div class="gacha-layout">
+            <div class="gacha-machine-stage">
+              <div class="gacha-machine" id="gachaMachine">
+                <div class="gacha-dome" aria-hidden="true">
+                  <span class="gacha-ball" style="left:24px; bottom:18px; background:linear-gradient(135deg,#ff8fab,#ff5c8a);"></span>
+                  <span class="gacha-ball" style="left:66px; bottom:10px; background:linear-gradient(135deg,#ffd166,#ff9a76);"></span>
+                  <span class="gacha-ball" style="left:112px; bottom:14px; background:linear-gradient(135deg,#9ee7cf,#64d2ff);"></span>
+                  <span class="gacha-ball" style="left:152px; bottom:24px; background:linear-gradient(135deg,#dcd0ff,#ff9eb8);"></span>
+                  <span class="gacha-ball" style="left:42px; bottom:56px; background:linear-gradient(135deg,#ffb5a7,#ff758f);"></span>
+                  <span class="gacha-ball" style="left:90px; bottom:52px; background:linear-gradient(135deg,#ffdf85,#ff8fab);"></span>
+                  <span class="gacha-ball" style="left:134px; bottom:62px; background:linear-gradient(135deg,#ffc8dd,#cdb4db);"></span>
+                  <span class="gacha-ball" style="left:72px; bottom:94px; background:linear-gradient(135deg,#ff9a76,#ff5c8a);"></span>
+                  <span class="gacha-ball" style="left:116px; bottom:98px; background:linear-gradient(135deg,#a8e6cf,#ffd3b6);"></span>
+                </div>
+                <div class="gacha-body">
+                  <button type="button" class="gacha-knob-btn" id="gachaSpinBtn" aria-label="扭动约会扭蛋机旋钮" data-cursor="扭一下！">
+                    <span class="gacha-knob-bar"></span>
+                  </button>
+                  <div class="gacha-chute">
+                    <span class="dropped-capsule" id="droppedCapsule"></span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn-jelly" id="gachaPullBtn" data-cursor="抽约会">
+                <span>拧动旋钮 · 抽一份约会提案</span>
+                <span>✨</span>
+              </button>
+            </div>
+
+            <div>
+              <div class="gacha-mood-pills" id="gachaMoodPills" aria-label="约会氛围筛选">
+                <button type="button" class="mood-pill active" data-mood="all">🌈 全部甜蜜</button>
+                <button type="button" class="mood-pill" data-mood="crush">🌸 暧昧升温</button>
+                <button type="button" class="mood-pill" data-mood="sweet">🍓 热恋撒糖</button>
+                <button type="button" class="mood-pill" data-mood="cozy">🛋️ 宅家黏糊</button>
+                <button type="button" class="mood-pill" data-mood="night">🌙 浪漫微醺</button>
+              </div>
+
+              <div class="date-ticket" id="dateTicket">
+                <div class="date-ticket-meta">
+                  <span id="ticketCode">WOOBB DATE TICKET #0520</span>
+                  <span id="ticketMoodLabel">🍓 热恋撒糖</span>
+                </div>
+                <h3 class="date-ticket-title" id="ticketTitle">傍晚去吹海风 + 分吃同一支草莓甜筒 🍓</h3>
+                <p class="date-ticket-desc" id="ticketDesc">
+                  挑一个橘子汽水色的黄昏，慢慢沿着河畔或海边散步，猜拳决定谁吃最后一口脆筒，顺便拍一张风吹乱头发的合影。
+                </p>
+                <div class="date-ticket-tags" id="ticketTags">
+                  <span>甜度 98%</span>
+                  <span>预算 温柔友好</span>
+                  <span>建议时长 2 小时</span>
+                </div>
+                <div class="date-ticket-actions">
+                  <button type="button" class="btn-jelly" id="stampTicketBtn" data-cursor="盖章约定">
+                    <span>就定这个！盖章锁定</span><span>💕</span>
+                  </button>
+                  <button type="button" class="btn-cream" id="attachTicketBtn" data-cursor="装进情书">
+                    <span>放进我的追贝情书</span><span>💌</span>
+                  </button>
+                </div>
+                <div class="ticket-stamp" id="ticketStamp">
+                  <span>已约定</span>
+                  <small>WOOBB ♥</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Playful Confession Arena (Dodging No + Eye-Tracking Mascot) -->
+        <div class="playground-panel" id="panel-confess" role="tabpanel">
+          <div class="confession-arena" id="confessionArena">
+            <div class="confession-question-edit">
+              <span>✏️ 自定义告白问题：</span>
+              <input type="text" class="confession-question-input" id="confessQuestionInput" value="以后所有的日落和甜品，都只和我分享好不好？" maxlength="36" aria-label="自定义告白问题" />
+            </div>
+
+            <!-- Expressive Eye-Tracking Blushing Cloud Bear SVG Mascot -->
+            <div class="mascot-wrap" id="mascotWrap">
+              <svg viewBox="0 0 180 160" width="146" height="132" aria-label="追贝软萌小云熊">
+                <defs>
+                  <linearGradient id="bearBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#ffe7ef" />
+                  </linearGradient>
+                </defs>
+                <!-- Ears -->
+                <circle cx="48" cy="46" r="22" fill="#fff7fa" stroke="#ff9eb8" stroke-width="4" />
+                <circle cx="48" cy="46" r="11" fill="#ffc2d4" />
+                <circle cx="132" cy="46" r="22" fill="#fff7fa" stroke="#ff9eb8" stroke-width="4" />
+                <circle cx="132" cy="46" r="11" fill="#ffc2d4" />
+                <!-- Main Head/Body -->
+                <rect x="26" y="38" width="128" height="106" rx="52" fill="url(#bearBody)" stroke="#ff8fab" stroke-width="4" />
+                <!-- Little Heart on Forehead -->
+                <path d="M90 54c-2-3.5-7-3-7 1 0 3.2 7 7 7 7s7-3.8 7-7c0-4-5-4.5-7-1z" fill="#ff5c8a" />
+                <!-- Cheeks Blush -->
+                <ellipse cx="52" cy="98" rx="14" ry="8" fill="#ff9eb8" opacity="0.65" />
+                <ellipse cx="128" cy="98" rx="14" ry="8" fill="#ff9eb8" opacity="0.65" />
+                <!-- Eyes (Pupils Track Mouse!) -->
+                <g id="mascotEyes">
+                  <circle cx="67" cy="84" r="9.5" fill="#3b1929" />
+                  <circle id="pupilLeft" cx="69" cy="82" r="3.5" fill="#ffffff" />
+                  <circle cx="113" cy="84" r="9.5" fill="#3b1929" />
+                  <circle id="pupilRight" cx="115" cy="82" r="3.5" fill="#ffffff" />
+                </g>
+                <!-- Mouth -->
+                <path id="mascotMouth" d="M80 100 Q90 110 100 100" fill="none" stroke="#3b1929" stroke-width="3.8" stroke-linecap="round" />
+                <!-- Cute Paws -->
+                <ellipse cx="58" cy="138" rx="15" ry="10" fill="#fff" stroke="#ff8fab" stroke-width="3.5" />
+                <ellipse cx="122" cy="138" rx="15" ry="10" fill="#fff" stroke="#ff8fab" stroke-width="3.5" />
+              </svg>
+            </div>
+
+            <h3 class="confession-heading" id="confessHeading">以后所有的日落和甜品，都只和我分享好不好？</h3>
+            <p class="confession-reaction" id="confessReaction">小提示：试着把鼠标移到“再想想”那边看看会发生什么 🙈</p>
+
+            <div class="confession-btn-zone" id="confessBtnZone">
+              <button type="button" class="btn-jelly btn-yes-love" id="yesLoveBtn" data-cursor="快点我💗">
+                <span>好呀，当然愿意！💗</span>
+              </button>
+              <button type="button" class="btn-no-dodge" id="noDodgeBtn">
+                <span>再想想嘛 🙈</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: 520% Sugar Boba Slider + Real Scratch-Off Coupons -->
+        <div class="playground-panel" id="panel-coupons" role="tabpanel">
+          <div class="sweet-lab-grid">
+            <!-- Left: Interactive Boba Sugar Meter -->
+            <div class="boba-card">
+              <div>
+                <span class="woo-card-tag">SWEETNESS MIXER · 恋爱甜度调配</span>
+                <h3 style="font-family:var(--font-display); font-size:1.4rem; margin-top:4px;">今日想对 TA 放几分糖？</h3>
+              </div>
+
+              <div style="position:relative;">
+                <div class="boba-straw" aria-hidden="true"></div>
+                <div class="boba-cup" aria-hidden="true">
+                  <div class="boba-liquid" id="bobaLiquid">
+                    <div class="boba-wave"></div>
+                  </div>
+                  <div class="boba-pearls">
+                    <span class="boba-pearl"></span><span class="boba-pearl"></span>
+                    <span class="boba-pearl"></span><span class="boba-pearl"></span>
+                    <span class="boba-pearl"></span><span class="boba-pearl"></span>
+                    <span class="boba-pearl"></span><span class="boba-pearl"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sugar-readout" id="sugarReadout">100% · 全糖去冰</div>
+              <p id="sugarQuote" style="font-size:0.9rem; color:var(--ink-secondary); min-height:2.8em;">
+                “别人问我喜欢什么口味，我只记得你笑起来最甜。”
+              </p>
+
+              <div class="sugar-slider-wrap">
+                <input type="range" class="sugar-range" id="sugarRange" min="30" max="520" step="10" value="100" aria-label="恋爱甜度滑块" />
+                <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--ink-muted); font-weight:700; margin-top:6px;">
+                  <span>30% 微醺试探</span>
+                  <span>100% 全糖热恋</span>
+                  <span>520% 甜度超标</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: HTML5 Canvas Scratch-Off Romance Coupons -->
+            <div class="coupons-panel">
+              <div class="coupons-header">
+                <div>
+                  <h3>✨ 玫瑰金刮刮乐 · 宠爱兑换券</h3>
+                  <p style="font-size:0.84rem; color:var(--ink-secondary);">按住鼠标或手指来回涂抹金色涂层，刮出你的专属特权！</p>
+                </div>
+                <button type="button" class="coupon-reset-btn" id="resetScratchBtn" data-cursor="换新券">换一批新券 ↻</button>
+              </div>
+
+              <div class="scratch-list" id="scratchList">
+                <!-- Scratch Card 1 -->
+                <div class="scratch-card" data-coupon-idx="0">
+                  <div class="scratch-prize">
+                    <div class="scratch-emoji">🤗</div>
+                    <div>
+                      <strong>随时随地紧紧拥抱券</strong>
+                      <small>无需理由 · 立即生效 · 无限续杯</small>
+                    </div>
+                  </div>
+                  <span class="scratch-badge">已解锁</span>
+                  <canvas class="scratch-canvas" aria-label="刮开查看第一张宠爱兑换券"></canvas>
+                </div>
+
+                <!-- Scratch Card 2 -->
+                <div class="scratch-card" data-coupon-idx="1">
+                  <div class="scratch-prize">
+                    <div class="scratch-emoji">🍓</div>
+                    <div>
+                      <strong>免单甜品奶茶投喂特权</strong>
+                      <small>今天想喝哪一杯，立刻安排配送</small>
+                    </div>
+                  </div>
+                  <span class="scratch-badge">已解锁</span>
+                  <canvas class="scratch-canvas" aria-label="刮开查看第二张宠爱兑换券"></canvas>
+                </div>
+
+                <!-- Scratch Card 3 -->
+                <div class="scratch-card" data-coupon-idx="2">
+                  <div class="scratch-prize">
+                    <div class="scratch-emoji">🪄</div>
+                    <div>
+                      <strong>生气一键哄好绝对免死金牌</strong>
+                      <small>出示本券立刻认错贴贴 · 永不过期</small>
+                    </div>
+                  </div>
+                  <span class="scratch-badge">已解锁</span>
+                  <canvas class="scratch-canvas" aria-label="刮开查看第三张宠爱兑换券"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Chapter 4: 3D Wax-Seal Love Letter Studio + Shareable URL Hash
+         ==================================================================== -->
+    <section id="studio">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">💌 WAX-SEAL STUDIO · 可分享的火漆情书工坊</span>
+          <h2 class="section-title">写一封能<span class="accent-word">拆开火漆</span>的专属追贝信</h2>
+          <p class="section-subtitle">
+            写完即可生成专属告白链接直接发给 TA，对方打开 <strong>woobb.com</strong> 就会进入全屏拆信仪式，也能一键保存高清明信片。
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Studio Editor Form -->
+          <div class="studio-form-card reveal">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="letterTo">To · 写给我的宝贝</label>
+                <input type="text" id="letterTo" class="field-input" value="全世界最可爱的小贝" maxlength="24" />
+              </div>
+              <div class="field-group">
+                <label for="letterFrom">From · 署名</label>
+                <input type="text" id="letterFrom" class="field-input" value="永远在追你的我" maxlength="24" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="letterBody">
+                <span>信纸正文</span>
+                <button type="button" class="inspire-btn" id="inspireLetterBtn" data-cursor="换一句">✨ 帮我写一句浪漫情话</button>
+              </label>
+              <textarea id="letterBody" class="field-textarea" maxlength="260">遇见你之后，连便利店的草莓牛奶和晚风都变得偏甜。我想把今天份的好运、晚霞和全部偏爱都装进这封火漆信里，认真交到你手心。以后也要一直被我追、一直当我的小宝贝呀。</textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="letterPromise">附带一份小约定（选填）</label>
+              <input type="text" id="letterPromise" class="field-input" value="🎫 约定：这周末一起去吃草莓蛋糕 + 牵手散步" maxlength="60" />
+            </div>
+
+            <div class="field-group">
+              <label>信封氛围色</label>
+              <div class="theme-swatches" id="themeSwatches">
+                <button type="button" class="swatch-btn active" data-theme="strawberry">
+                  <span class="swatch-dot" style="background:linear-gradient(135deg,#ff7aa2,#ffd1df);"></span>
+                  <span>草莓奶油</span>
+                </button>
+                <button type="button" class="swatch-btn" data-theme="peach">
+                  <span class="swatch-dot" style="background:linear-gradient(135deg,#ff9a76,#ffe1cf);"></span>
+                  <span>蜜桃日落</span>
+                </button>
+                <button type="button" class="swatch-btn" data-theme="twilight">
+                  <span class="swatch-dot" style="background:linear-gradient(135deg,#b89aff,#ffadd2);"></span>
+                  <span>星河微醺</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="studio-actions">
+              <button type="button" class="btn-jelly" id="generateLinkBtn" data-cursor="生成链接">
+                <span>封印并复制专属链接</span><span>🔗</span>
+              </button>
+              <button type="button" class="btn-cream" id="previewUnboxBtn" data-cursor="试拆看看">
+                <span>预览对方拆信视角</span><span>👀</span>
+              </button>
+              <button type="button" class="btn-cream" id="exportCardBtn" data-cursor="存明信片">
+                <span>保存高清明信片</span><span>🖼️</span>
+              </button>
+            </div>
+
+            <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Live 3D Wax-Seal Envelope Preview -->
+          <div class="envelope-stage reveal reveal-delay-1">
+            <div class="envelope-3d-wrap" id="envelopePreview" data-theme="strawberry" data-cursor="拆开火漆">
+              <div class="envelope-body">
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-letter-sheet">
+                  <div class="letter-to-line">Dear <span id="previewTo">全世界最可爱的小贝</span>：</div>
+                  <div class="letter-body-preview" id="previewBody">遇见你之后，连便利店的草莓牛奶和晚风都变得偏甜。我想把今天份的好运、晚霞和全部偏爱都装进这封火漆信里，认真交到你手心。以后也要一直被我追、一直当我的小宝贝呀。</div>
+                  <div class="letter-footer-line">
+                    <span id="previewPromise" style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">🎫 约定：这周末一起去吃草莓蛋糕 + 牵手散步</span>
+                    <span class="letter-from-name">—— <span id="previewFrom">永远在追你的我</span></span>
+                  </div>
+                </div>
+
+                <div class="envelope-pocket"></div>
+                <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="点破火漆印章拆信">W</button>
+              </div>
+            </div>
+
+            <button type="button" class="envelope-hint" id="envelopeHint" data-cursor="切换开合">
+              <span>👆</span><span>点一下红粉火漆印章 “W”，体验 3D 丝滑拆信动画</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Chapter 5: Interactive Draggable Polaroid & Sticky Note Wall
+         ==================================================================== -->
+    <section id="wall">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">📌 HEARTBEAT WALL · 双向奔赴拍立得墙</span>
+          <h2 class="section-title">把心动瞬间<span class="accent-word">贴在墙上</span>，随意拖拽摆放</h2>
+          <p class="section-subtitle">
+            按住任意一张拍立得拖动重新排版，点爱心点赞，也可以写下一句此刻想对 TA 说的话贴上去。
+          </p>
+        </div>
+
+        <div class="wall-controls reveal">
+          <form class="wall-input-bar" id="wallNoteForm">
+            <input type="text" id="wallNoteInput" placeholder="写一句心动便签贴上墙，如：今晚风好温柔..." maxlength="48" required />
+            <button type="submit" class="btn-jelly wall-submit-btn" data-cursor="贴上去">
+              贴上墙 💗
+            </button>
+          </form>
+          <button type="button" class="btn-cream" id="tidyWallBtn" style="padding:11px 18px; font-size:0.86rem;" data-cursor="整理排排坐">
+            一键整齐排排坐 ✨
+          </button>
+        </div>
+
+        <div class="wall-stage reveal" id="wallStage" aria-label="可拖拽拍立得心动墙">
+          <!-- Populated & persisted interactively via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Chapter 6: Romance Scenarios Showcase
+         ==================================================================== -->
+    <section id="scenarios">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">✨ ROMANCE SCENARIOS · 恋爱全周期陪伴</span>
+          <h2 class="section-title">无论你们正在哪一页，<span class="accent-word">追贝</span>都刚刚好</h2>
+          <p class="section-subtitle">点击任意恋爱场景，直接跳转到最适合此刻的互动玩法。</p>
+        </div>
+
+        <div class="scenarios-grid">
+          <article class="scenario-card reveal" data-jump-tab="gacha" data-jump-target="#playground" data-cursor="去试探">
+            <span class="scenario-num">01</span>
+            <h3>暧昧拉扯期</h3>
+            <p>想约 TA 出去又怕显得太刻意？一起拧一次“约会扭蛋机”，让命运替你开口邀约。</p>
+            <span class="scenario-link">打开约会扭蛋机 →</span>
+          </article>
+
+          <article class="scenario-card reveal reveal-delay-1" data-jump-tab="confess" data-jump-target="#playground" data-cursor="去表白">
+            <span class="scenario-num">02</span>
+            <h3>表白高光日</h3>
+            <p>把真心话写进逃跑拒绝按钮或 3D 火漆信里，用最甜的笑意接住对方脸红的那一秒。</p>
+            <span class="scenario-link">启动逃跑拒绝告白台 →</span>
+          </article>
+
+          <article class="scenario-card reveal reveal-delay-2" data-jump-tab="coupons" data-jump-target="#playground" data-cursor="去撒糖">
+            <span class="scenario-num">03</span>
+            <h3>热恋日常中</h3>
+            <p>闹小情绪或者纠结周末去哪？掏出一张玫瑰金刮刮乐哄好券，瞬间把空气变成草莓味。</p>
+            <span class="scenario-link">刮开宠爱兑换券 →</span>
+          </article>
+
+          <article class="scenario-card reveal reveal-delay-3" data-jump-target="#studio" data-cursor="写封信">
+            <span class="scenario-num">04</span>
+            <h3>纪念日与异地恋</h3>
+            <p>即便隔着城市与屏幕，同频心跳共鸣与带链接的追贝火漆信，也能把偏爱完整递到眼前。</p>
+            <span class="scenario-link">前往火漆情书工坊 →</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Chapter 7: Grand Finale Footer + Heart Balloon Sky
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="balloon-sky" id="balloonSky" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-card reveal">
+        <span class="section-eyebrow">🎈 FOREVER WOOING · 永远在热恋</span>
+        <h2 class="footer-title">爱不是追到就结束，<br />是每天都想再追你一次。</h2>
+        <p class="footer-desc">
+          放飞一只心动气球许个小愿望，或者现在就去给你的宝贝封一封专属追贝信吧。
+        </p>
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:14px;">
+          <button type="button" class="btn-jelly" id="launchBalloonBtn" data-cursor="放飞气球">
+            <span>放飞一只心动气球</span><span>🎈</span>
+          </button>
+          <a href="#studio" class="btn-cream" data-cursor="立刻写信">
+            <span>立刻去写追贝情书</span><span>💌</span>
+          </a>
+        </div>
+        <div class="footer-colophon">
+          <span><strong>woobb.com</strong> · 追贝 (Woo Baby)</span>
+          <span>✦</span>
+          <span>Made with 520% Sugar &amp; Endless Affection</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Full-Screen Receiver Unboxing Modal (Activated via #woo=... or Preview)
+       ====================================================================== -->
+  <div class="unbox-modal" id="unboxModal" role="dialog" aria-modal="true" aria-labelledby="unboxTitle">
+    <button type="button" class="unbox-close" id="unboxCloseBtn" aria-label="关闭拆信窗口">✕</button>
+
+    <div class="unbox-card">
+      <!-- State 1: Sealed Envelope Waiting to Be Opened -->
+      <div class="unbox-sealed-view">
+        <span class="section-eyebrow" style="margin-bottom:16px;">💌 WOOBB 专属火漆来信</span>
+        <h2 id="unboxTitle" style="font-family:var(--font-display); font-size:clamp(1.6rem,3.5vw,2.2rem); margin-bottom:10px;">
+          <span id="unboxFromIntro">有人</span> 给你寄来了一份满格偏爱
+        </h2>
+        <p style="color:var(--ink-secondary); margin-bottom:26px;">
+          致 <strong id="unboxToIntro" style="color:var(--rose-deep);">小贝</strong>：这封信由 Woobb 追贝火漆封印，轻点印章拆开它。
+        </p>
+
+        <button type="button" class="heart-crystal-btn" id="unboxOpenSealBtn" style="margin:0 auto 22px;" data-cursor="拆信💗">
+          <span style="font-family:var(--font-display); font-size:2.4rem; font-weight:700;">W</span>
+          <span class="heart-crystal-label">点我拆封</span>
+        </button>
+
+        <p style="font-size:0.82rem; color:var(--ink-muted);">✨ 提示：拆开后会飘落草莓花瓣与八音盒铃声</p>
+      </div>
+
+      <!-- State 2: Unsealed Letter Content -->
+      <div class="unbox-letter-view">
+        <span class="section-eyebrow" style="align-self:center; margin-bottom:2px;">🌸 已启封 · WOOBB LOVE LETTER</span>
+        <h3 style="font-family:var(--font-display); font-size:1.55rem; color:var(--rose-deep);">
+          Dear <span id="unboxToFinal">小贝</span>：
+        </h3>
+        <div class="unbox-message" id="unboxMessageFinal"></div>
+        <div id="unboxPromiseFinal" style="padding:10px 14px; border-radius:14px; background:#fff0f5; color:var(--rose-deep); font-weight:700; font-size:0.88rem;"></div>
+        <div style="text-align:right; font-weight:800; color:var(--ink-secondary); font-size:0.96rem;">
+          爱你的 —— <span id="unboxFromFinal" style="color:var(--rose-primary);">永远在追你的我</span>
+        </div>
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:8px;">
+          <button type="button" class="btn-jelly" id="acceptLoveBtn">
+            <span>收下这份满格偏爱！💗</span>
+          </button>
+          <button type="button" class="btn-cream" id="unboxExploreBtn">
+            <span>一起逛逛 Woobb 游乐场</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secret 100% Sweetness Celebration Banner -->
+  <div class="sweet-celebration-banner" id="sweetBanner" role="status" aria-live="polite">
+    <span>🌠</span>
+    <span id="sweetBannerText">甜度已满 100%！触发「满级偏爱·流星告白雨」✨</span>
+  </div>
+
+  <!-- Scripts (Pure Modular Vanilla JS — Zero External Runtime Dependencies) -->
+  <script src="scripts/audio.js"></script>
+  <script src="scripts/canvas-fx.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
