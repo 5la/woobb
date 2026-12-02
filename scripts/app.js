@@ -122,13 +122,33 @@
       });
     }
 
-    // Web3.0 Mouse-Follow Spotlight Halo on Glass Bento Cards
+    // Web3.0 Mouse-Follow Spotlight Halo (Cached Rect + rAF Throttled — Zero Reflow!)
     if (window.matchMedia('(hover: hover)').matches) {
       $$('.spotlight-card').forEach((card) => {
+        let cachedRect = null;
+        let rafPending = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        card.addEventListener('pointerenter', () => {
+          cachedRect = card.getBoundingClientRect();
+        }, { passive: true });
+
         card.addEventListener('pointermove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(() => {
+            rafPending = false;
+            const rect = cachedRect || card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${lastX - rect.left}px`);
+            card.style.setProperty('--my', `${lastY - rect.top}px`);
+          });
+        }, { passive: true });
+
+        card.addEventListener('pointerleave', () => {
+          cachedRect = null;
         }, { passive: true });
       });
     }
@@ -174,7 +194,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Custom Magnetic Cursor (Desktop Pointer Devices Only)
+     2. Custom Magnetic Cursor (Desktop Pointer — Event-Driven, Zero Idle Loop!)
      ------------------------------------------------------------------------ */
   function initCustomCursor() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -185,51 +205,71 @@
     let mouseX = -100, mouseY = -100;
     let ringX = -100, ringY = -100;
     let visible = false;
+    let rafId = null;
+    let lastEl = null;
+
+    function tickCursor() {
+      ringX += (mouseX - ringX) * 0.22;
+      ringY += (mouseY - ringY) * 0.22;
+      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+
+      if (Math.abs(mouseX - ringX) > 0.35 || Math.abs(mouseY - ringY) > 0.35) {
+        rafId = requestAnimationFrame(tickCursor);
+      } else {
+        ringX = mouseX;
+        ringY = mouseY;
+        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        rafId = null;
+      }
+    }
 
     document.addEventListener('pointermove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (!visible) {
         visible = true;
+        ringX = mouseX;
+        ringY = mouseY;
         dot.style.opacity = '1';
         ring.style.opacity = '1';
       }
 
-      const target = e.target.closest('[data-cursor], a, button');
-      const label = target ? target.getAttribute('data-cursor') : '';
-      if (label) {
-        ring.textContent = label;
-        ring.classList.add('has-label', 'is-hover');
-      } else if (target) {
-        ring.textContent = '';
-        ring.classList.remove('has-label');
-        ring.classList.add('is-hover');
-      } else {
-        ring.textContent = '';
-        ring.classList.remove('has-label', 'is-hover');
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tickCursor);
+      }
+
+      if (e.target !== lastEl) {
+        lastEl = e.target;
+        const target = e.target.closest('[data-cursor], a, button');
+        const label = target ? target.getAttribute('data-cursor') : '';
+        if (label) {
+          ring.textContent = label;
+          ring.classList.add('has-label', 'is-hover');
+        } else if (target) {
+          ring.textContent = '';
+          ring.classList.remove('has-label');
+          ring.classList.add('is-hover');
+        } else {
+          ring.textContent = '';
+          ring.classList.remove('has-label', 'is-hover');
+        }
       }
     }, { passive: true });
 
     document.addEventListener('pointerdown', () => ring.classList.add('is-down'));
     document.addEventListener('pointerup', () => ring.classList.remove('is-down'));
     window.addEventListener('scroll', () => {
+      lastEl = null;
       ring.textContent = '';
       ring.classList.remove('has-label', 'is-hover');
     }, { passive: true });
     document.addEventListener('mouseleave', () => {
       visible = false;
+      lastEl = null;
       dot.style.opacity = '0';
       ring.style.opacity = '0';
     });
-
-    function animateCursor() {
-      ringX += (mouseX - ringX) * 0.19;
-      ringY += (mouseY - ringY) * 0.19;
-      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
   }
 
   /* ------------------------------------------------------------------------
@@ -309,18 +349,35 @@
       }, 2600);
     }
 
-    // Subtle 3D Tilt for Hero Stage Card (Desktop)
+    // Subtle 3D Tilt for Hero Stage Card (Desktop, Cached Rect + rAF Gated)
     const stageCard = $('#heroStageCard');
     if (stageCard && window.matchMedia('(hover: hover)').matches) {
+      let stageRect = null;
+      let tiltPending = false;
+      let tx = 0, ty = 0;
+
+      stageCard.addEventListener('pointerenter', () => {
+        stageRect = stageCard.getBoundingClientRect();
+      }, { passive: true });
+
       stageCard.addEventListener('pointermove', (e) => {
-        const rect = stageCard.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        stageCard.style.transform = `rotateY(${nx * 10}deg) rotateX(${-ny * 10}deg)`;
-      });
+        tx = e.clientX;
+        ty = e.clientY;
+        if (tiltPending) return;
+        tiltPending = true;
+        requestAnimationFrame(() => {
+          tiltPending = false;
+          const rect = stageRect || stageCard.getBoundingClientRect();
+          const nx = (tx - rect.left) / rect.width - 0.5;
+          const ny = (ty - rect.top) / rect.height - 0.5;
+          stageCard.style.transform = `rotateY(${(nx * 9).toFixed(2)}deg) rotateX(${(-ny * 9).toFixed(2)}deg)`;
+        });
+      }, { passive: true });
+
       stageCard.addEventListener('pointerleave', () => {
+        stageRect = null;
         stageCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
-      });
+      }, { passive: true });
     }
 
     // Clickable Floating Stickers
@@ -364,21 +421,54 @@
     let lastBeatTime = 0;
     let completedThisHold = false;
     let threadPhase = 0;
+    let heroVisible = true;
+    let lastThreadTick = 0;
 
-    function animateThread() {
-      threadPhase += charging ? 0.14 : 0.04;
-      const amp = charging ? 28 : 14;
-      const cy = 140 + Math.sin(threadPhase) * amp;
-      const startX = charging ? 105 : 48;
-      const startY = charging ? 110 : 72;
-      const endX = charging ? 275 : 332;
-      const endY = charging ? 168 : 208;
-      if (silkPath) {
-        silkPath.setAttribute('d', `M ${startX} ${startY} Q 190 ${cy.toFixed(1)} ${endX} ${endY}`);
-      }
-      requestAnimationFrame(animateThread);
+    let threadRafId = null;
+
+    function startThreadLoop() {
+      if (threadRafId !== null || !heroVisible) return;
+      threadRafId = requestAnimationFrame(animateThread);
     }
-    animateThread();
+
+    function stopThreadLoop() {
+      if (threadRafId !== null) {
+        cancelAnimationFrame(threadRafId);
+        threadRafId = null;
+      }
+    }
+
+    if ('IntersectionObserver' in window && stageCard) {
+      const visObs = new IntersectionObserver((entries) => {
+        heroVisible = entries[0]?.isIntersecting ?? true;
+        if (heroVisible) startThreadLoop();
+        else stopThreadLoop();
+      }, { threshold: 0.05 });
+      visObs.observe(stageCard);
+    }
+
+    function animateThread(now) {
+      threadRafId = null;
+      if (!heroVisible) return;
+      if (!document.hidden && !document.body.classList.contains('modal-open')) {
+        const minInterval = charging ? 16 : 45;
+        if (now - lastThreadTick >= minInterval) {
+          lastThreadTick = now;
+          threadPhase += charging ? 0.16 : 0.08;
+          const amp = charging ? 28 : 14;
+          const cy = 140 + Math.sin(threadPhase) * amp;
+          const startX = charging ? 105 : 48;
+          const startY = charging ? 110 : 72;
+          const endX = charging ? 275 : 332;
+          const endY = charging ? 168 : 208;
+          if (silkPath) {
+            silkPath.setAttribute('d', `M ${startX} ${startY} Q 190 ${cy.toFixed(1)} ${endX} ${endY}`);
+          }
+        }
+      }
+      threadRafId = requestAnimationFrame(animateThread);
+    }
+    startThreadLoop();
 
     function updateProgressUI() {
       const bpm = 72 + (131.4 - 72) * progress;
