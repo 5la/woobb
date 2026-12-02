@@ -1185,7 +1185,7 @@
             <div class="gate-feat"><span>🔗</span><div><strong>安全邀请链接</strong><small>链接只带房间暗号不带密码，安全发微信给 TA</small></div></div>
           </div>
           <button type="button" class="btn-cream" id="tryDemoSpaceBtn" style="margin-top:8px;">
-            ✨ 懒得填表？点我一键进入示例情侣空间体验
+            ✨ 本地试玩示例空间（仅本机体验，不写入云端数据库）
           </button>
         </div>
 
@@ -1266,6 +1266,7 @@
             <button type="button" class="btn-cream space-sm-btn" id="copyInviteBtn">🔗 复制邀请链接</button>
             <button type="button" class="btn-cream space-sm-btn" id="switchRoleBtn">👤 切换身份</button>
             <button type="button" class="btn-cream space-sm-btn" id="refreshSpaceBtn">🔄 同步最新</button>
+            <button type="button" class="btn-cream space-sm-btn" id="openSettingsBtn">⚙️ 空间设置</button>
             <button type="button" class="btn-cream space-sm-btn" id="lockSpaceBtn">🔒 锁门离开</button>
           </div>
         </div>
@@ -1304,53 +1305,281 @@
             </div>
           </div>
 
-          <!-- Pod 3: Real-Time "Miss You" Ping Button -->
+          <!-- Pod 3: Real-Time "Miss You" Ping Button with 4 Poke Styles -->
           <div class="space-pod space-ping-pod">
-            <span class="woo-card-tag">HEARTBEAT PING · 隔空实时互动</span>
+            <span class="woo-card-tag">HEARTBEAT PING · 隔空实时泡泡互动</span>
+            <div class="poke-style-row" id="pokeStyleRow" role="group" aria-label="选择戳一戳动作">
+              <button type="button" class="mood-mini-btn active" data-poke-style="hug">💗 抱抱</button>
+              <button type="button" class="mood-mini-btn" data-poke-style="kiss">😘 亲亲</button>
+              <button type="button" class="mood-mini-btn" data-poke-style="feed">🍓 投喂</button>
+              <button type="button" class="mood-mini-btn" data-poke-style="cling">🥺 贴贴</button>
+            </div>
             <button type="button" class="btn-jelly space-ping-btn" id="sendLovePingBtn">
-              <span>💗 隔空戳一戳 · 好想你！</span>
+              <span id="sendPingBtnLabel">💗 隔空戳一戳 · 发射抱抱泡泡！</span>
             </button>
-            <p class="ping-count-text">累计互相想念 <strong id="dashPingCount">1</strong> 次 · 点击即刻同步给 TA</p>
+            <p class="ping-count-text">累计互相想念 <strong id="dashPingCount">1</strong> 次 · 双方屏幕同步弹出爱情泡泡</p>
           </div>
         </div>
 
-        <!-- Main 2-Column Private Workspace -->
-        <div class="space-main-grid">
-          <!-- Left: Private Synced Message Wall -->
-          <div class="space-panel">
-            <div class="space-panel-head">
-              <h3>💌 我们的私密纸条墙</h3>
-              <span id="dashMsgCount" class="quote-counter">0 条</span>
+        <!-- 5-Module Private Space Navigation Dock -->
+        <div class="space-module-tabs" id="spaceModuleTabs" role="tablist" aria-label="私有空间互动模块">
+          <button type="button" class="space-mod-tab active" data-smod="board" role="tab" aria-selected="true">
+            <span>💌</span><span>纸条 &amp; 清单</span>
+          </button>
+          <button type="button" class="space-mod-tab" data-smod="album" role="tab" aria-selected="false">
+            <span>📸</span><span>情侣相册</span>
+          </button>
+          <button type="button" class="space-mod-tab" data-smod="anniv" role="tab" aria-selected="false">
+            <span>🗓️</span><span>纪念日倒计时</span>
+          </button>
+          <button type="button" class="space-mod-tab" data-smod="qa" role="tab" aria-selected="false">
+            <span>🔮</span><span>盲盒默契问答</span>
+          </button>
+          <button type="button" class="space-mod-tab" data-smod="rituals" role="tab" aria-selected="false">
+            <span>🌙</span><span>早晚安 &amp; 许愿罐</span>
+          </button>
+        </div>
+
+        <!-- MODULE 1: Private Synced Message Wall & Checklist -->
+        <div class="space-module-panel active" id="smod-board" role="tabpanel">
+          <div class="space-main-grid">
+            <!-- Left: Private Synced Message Wall -->
+            <div class="space-panel">
+              <div class="space-panel-head">
+                <h3>💌 我们的私密纸条墙</h3>
+                <span id="dashMsgCount" class="quote-counter">0 条</span>
+              </div>
+
+              <form class="space-msg-form" id="spaceMsgForm">
+                <div class="space-kind-row" id="spaceKindRow">
+                  <button type="button" class="mood-pill active" data-kind="note" data-emoji="💌">💌 悄悄话</button>
+                  <button type="button" class="mood-pill" data-kind="note" data-emoji="🍓">🍓 今日报备</button>
+                  <button type="button" class="mood-pill" data-kind="wish" data-emoji="🌟">🌟 许个小愿</button>
+                </div>
+                <div class="space-msg-input-row">
+                  <input type="text" id="spaceMsgInput" class="field-input" placeholder="写一张只有你们能看到的私密纸条..." maxlength="220" required />
+                  <button type="submit" class="btn-jelly" style="padding:11px 22px; white-space:nowrap;">发送纸条 ✨</button>
+                </div>
+              </form>
+
+              <div class="space-msg-list" id="spaceMsgList"></div>
             </div>
 
-            <form class="space-msg-form" id="spaceMsgForm">
-              <div class="space-kind-row" id="spaceKindRow">
-                <button type="button" class="mood-pill active" data-kind="note" data-emoji="💌">💌 悄悄话</button>
-                <button type="button" class="mood-pill" data-kind="note" data-emoji="🍓">🍓 今日报备</button>
-                <button type="button" class="mood-pill" data-kind="wish" data-emoji="🌟">🌟 许个小愿</button>
+            <!-- Right: Private Synced Couple Checklist -->
+            <div class="space-panel">
+              <div class="space-panel-head">
+                <h3>✅ 私有双人约定清单</h3>
+                <span id="dashTodoCount" class="quote-counter">0 / 0</span>
               </div>
-              <div class="space-msg-input-row">
-                <input type="text" id="spaceMsgInput" class="field-input" placeholder="写一张只有你们能看到的私密纸条..." maxlength="220" required />
-                <button type="submit" class="btn-jelly" style="padding:11px 22px; white-space:nowrap;">发送纸条 ✨</button>
-              </div>
-            </form>
 
-            <div class="space-msg-list" id="spaceMsgList"></div>
+              <form class="space-todo-form" id="spaceTodoForm">
+                <input type="text" id="spaceTodoInput" class="field-input" placeholder="记下一件想和 TA 一起完成的事..." maxlength="56" required />
+                <button type="submit" class="btn-jelly" style="padding:10px 16px; font-size:0.86rem; white-space:nowrap;">添加 +</button>
+              </form>
+
+              <div class="space-todo-list" id="spaceTodoList"></div>
+            </div>
           </div>
+        </div>
 
-          <!-- Right: Private Synced Couple Checklist -->
-          <div class="space-panel">
-            <div class="space-panel-head">
-              <h3>✅ 私有双人约定清单</h3>
-              <span id="dashTodoCount" class="quote-counter">0 / 0</span>
-            </div>
+        <!-- MODULE 2: Couple Polaroid Photo Album -->
+        <div class="space-module-panel" id="smod-album" role="tabpanel" hidden>
+          <div class="album-layout">
+            <form class="space-panel album-uploader-card" id="spacePhotoForm">
+              <div class="space-panel-head">
+                <h3>📸 定格一张双人拍立得</h3>
+                <span class="quote-counter" id="dashPhotoCount">0 张</span>
+              </div>
 
-            <form class="space-todo-form" id="spaceTodoForm">
-              <input type="text" id="spaceTodoInput" class="field-input" placeholder="记下一件想和 TA 一起完成的事..." maxlength="56" required />
-              <button type="submit" class="btn-jelly" style="padding:10px 16px; font-size:0.86rem; white-space:nowrap;">添加 +</button>
+              <label class="photo-dropzone" id="photoDropzone" for="spacePhotoFile">
+                <input type="file" id="spacePhotoFile" accept="image/*" hidden />
+                <img id="photoPreviewImg" class="photo-preview-img" alt="照片预览" hidden />
+                <div class="photo-drop-placeholder" id="photoDropPlaceholder">
+                  <span style="font-size:2.1rem;">📷</span>
+                  <strong>点击选择相册照片 / 拍照上传</strong>
+                  <small>自动智能压缩至高清拍立得尺寸，密码加密存储仅你们可见</small>
+                </div>
+              </label>
+
+              <div class="field-group">
+                <label for="spacePhotoCaption">照片配文（记下这一刻的心情）</label>
+                <input type="text" id="spacePhotoCaption" class="field-input" placeholder="例如：傍晚在海边抢吃最后一口草莓甜筒 🍓" maxlength="80" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="spacePhotoDate">拍摄日期</label>
+                  <input type="date" id="spacePhotoDate" class="field-input" />
+                </div>
+                <div class="field-group">
+                  <label>胶片相纸滤镜</label>
+                  <div class="photo-filter-row" id="photoFilterRow">
+                    <button type="button" class="mood-mini-btn active" data-pfilter="strawberry">🍓 草莓</button>
+                    <button type="button" class="mood-mini-btn" data-pfilter="peach">🍑 晚霞</button>
+                    <button type="button" class="mood-mini-btn" data-pfilter="cream">🌸 奶油</button>
+                    <button type="button" class="mood-mini-btn" data-pfilter="vintage">🎞️ 复古</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-jelly" id="uploadPhotoSubmitBtn" style="width:100%;">
+                <span>✨ 冲洗并存入情侣相册</span>
+              </button>
             </form>
 
-            <div class="space-todo-list" id="spaceTodoList"></div>
+            <div class="space-panel album-gallery-card">
+              <div class="space-panel-head">
+                <h3>🖼️ 我们的私密拍立得记忆墙</h3>
+                <span style="font-size:0.8rem; color:var(--ink-muted);">点击照片查看大图与点赞</span>
+              </div>
+              <div class="album-polaroid-grid" id="spaceAlbumGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 3: Anniversary Countdown Wall -->
+        <div class="space-module-panel" id="smod-anniv" role="tabpanel" hidden>
+          <div class="anniv-layout">
+            <form class="space-panel" id="spaceAnnivForm">
+              <div class="space-panel-head">
+                <h3>🗓️ 添加重要日子与倒计时</h3>
+                <span class="quote-counter" id="dashAnnivCount">0 个</span>
+              </div>
+
+              <div class="field-group">
+                <label for="annivTitleInput">纪念日名称</label>
+                <input type="text" id="annivTitleInput" class="field-input" placeholder="例如：小贝的生日 / 下一次见面 / 恋爱一周年" maxlength="40" required />
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="annivDateInput">目标日期</label>
+                  <input type="date" id="annivDateInput" class="field-input" required />
+                </div>
+                <div class="field-group">
+                  <label>选择图标</label>
+                  <div class="anniv-emoji-row" id="annivEmojiRow">
+                    <button type="button" class="mood-mini-btn active" data-aemoji="🎂">🎂</button>
+                    <button type="button" class="mood-mini-btn" data-aemoji="💍">💍</button>
+                    <button type="button" class="mood-mini-btn" data-aemoji="✈️">✈️</button>
+                    <button type="button" class="mood-mini-btn" data-aemoji="🌹">🌹</button>
+                    <button type="button" class="mood-mini-btn" data-aemoji="🎆">🎆</button>
+                    <button type="button" class="mood-mini-btn" data-aemoji="🍓">🍓</button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="anniv-repeat-toggle">
+                <input type="checkbox" id="annivRepeatCheck" checked />
+                <span>🔄 每年循环倒计时（如生日、周年纪念日推荐勾选）</span>
+              </label>
+
+              <button type="submit" class="btn-jelly" style="width:100%;">✨ 添加到纪念日倒计时墙</button>
+            </form>
+
+            <div class="space-panel">
+              <div class="space-panel-head">
+                <h3>⏳ 即将到来的浪漫倒计时</h3>
+                <span style="font-size:0.8rem; color:var(--rose-deep); font-weight:700;">按最近日期自动置顶</span>
+              </div>
+              <div class="anniv-hero-next" id="annivHeroNext" hidden></div>
+              <div class="anniv-cards-grid" id="spaceAnnivList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 4: Blind Couple Q&A Box (双人盲盒默契问答) -->
+        <div class="space-module-panel" id="smod-qa" role="tabpanel" hidden>
+          <div class="qa-layout">
+            <div class="space-panel qa-active-card">
+              <div class="space-panel-head">
+                <div>
+                  <span class="woo-card-tag">BLIND QA BOX · 双方答完同步翻牌揭晓</span>
+                  <h3 style="margin-top:4px;">🔮 今日双人灵魂问答</h3>
+                </div>
+                <button type="button" class="btn-cream space-sm-btn" id="nextQaPromptBtn">🎲 换一道走心题</button>
+              </div>
+
+              <div class="qa-question-banner" id="qaCurrentQuestion">
+                说一件我平时做过、让你偷偷心动很久的小细节？
+              </div>
+
+              <div class="qa-status-duo" id="qaStatusDuo"></div>
+
+              <form class="qa-answer-form" id="spaceQaForm">
+                <textarea id="spaceQaInput" class="field-textarea" style="min-height:92px;" placeholder="写下你的真心话回答（在 TA 写完前，你的答案会加密锁住防偷看哟 🔒）..." maxlength="240" required></textarea>
+                <button type="submit" class="btn-jelly" style="width:100%;">🔒 封存我的答案（双方答完立刻揭晓）</button>
+              </form>
+            </div>
+
+            <div class="space-panel">
+              <div class="space-panel-head">
+                <h3>📖 往期默契问答档案</h3>
+                <span class="quote-counter" id="dashQaCount">0 题</span>
+              </div>
+              <div class="qa-archive-list" id="spaceQaArchive"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 5: Goodmorning/Goodnight Check-ins & Shared Starry Wish Jar -->
+        <div class="space-module-panel" id="smod-rituals" role="tabpanel" hidden>
+          <div class="rituals-layout">
+            <!-- Left: Daily Goodmorning / Goodnight Dual Check-In -->
+            <div class="space-panel">
+              <div class="space-panel-head">
+                <div>
+                  <span class="woo-card-tag">DAILY CHECK-IN · 每日双向早晚安</span>
+                  <h3 style="margin-top:4px;">☀️ 早安 / 🌙 晚安陪伴打卡</h3>
+                </div>
+                <span class="quote-counter" id="ritualStreakBadge">累计打卡 0 次</span>
+              </div>
+
+              <div class="ritual-banner" id="ritualTodayBanner">
+                今日打卡进度：点亮下方按钮，向 TA 报个温柔早晚安 💗
+              </div>
+
+              <div class="ritual-grid">
+                <div class="ritual-slot-card">
+                  <div class="ritual-slot-head">
+                    <span style="font-size:1.6rem;">☀️</span>
+                    <div>
+                      <strong>今日早安打卡</strong>
+                      <small id="morningStatusText">等待你们今天的第一声早安</small>
+                    </div>
+                  </div>
+                  <div class="ritual-duo-pills" id="morningDuoPills"></div>
+                  <button type="button" class="btn-jelly" id="checkinMorningBtn" style="width:100%; padding:11px 16px; font-size:0.9rem;">☀️ 打卡：早安我的宝贝！</button>
+                </div>
+
+                <div class="ritual-slot-card">
+                  <div class="ritual-slot-head">
+                    <span style="font-size:1.6rem;">🌙</span>
+                    <div>
+                      <strong>今晚晚安打卡</strong>
+                      <small id="nightStatusText">把今天最后一份温柔留给彼此</small>
+                    </div>
+                  </div>
+                  <div class="ritual-duo-pills" id="nightDuoPills"></div>
+                  <button type="button" class="btn-jelly" id="checkinNightBtn" style="width:100%; padding:11px 16px; font-size:0.9rem;">🌙 打卡：晚安，梦里见！</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Private Couple Starry Wish Jar -->
+            <div class="space-panel">
+              <div class="space-panel-head">
+                <h3>🌠 私有双人星空许愿罐</h3>
+                <span class="quote-counter" id="dashWishCount">0 颗星</span>
+              </div>
+
+              <form class="space-todo-form" id="spaceWishForm">
+                <input type="text" id="spaceWishInput" class="field-input" placeholder="投进一颗只属于你们的小心愿，例如：一起看烟花..." maxlength="64" required />
+                <button type="submit" class="btn-jelly" style="padding:10px 16px; font-size:0.86rem; white-space:nowrap;">投进星罐 ✨</button>
+              </form>
+
+              <div class="wish-jar-stars" id="spaceWishList"></div>
+            </div>
           </div>
         </div>
 
@@ -1358,6 +1587,118 @@
         <div class="space-demo-guide" id="spaceDemoGuide">
           <span>💡 当前为<strong>本地模拟演示模式</strong>（刷新不丢失，但仅保存在本机）。想要两部手机真正隔空同步？只需打开项目里的 <code>SUPABASE_GUIDE.md</code>，3 分钟粘贴一次 SQL 并填入 <code>scripts/supabase-config.js</code> 中的 2 行密钥即可免费开启 Supabase 实时云同步！</span>
         </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Dynamic Love Poke Bubble & Popup Stage -->
+    <div class="love-poke-stage" id="lovePokeStage" hidden aria-live="assertive">
+      <div class="poke-shockwave"></div>
+      <div class="poke-shockwave ring-b"></div>
+      <div class="poke-bubbles-layer" id="pokeBubblesLayer" aria-hidden="true"></div>
+
+      <div class="love-poke-popup" id="lovePokePopup" role="status">
+        <div class="poke-pop-emblem" id="pokePopEmoji">💗</div>
+        <span class="poke-pop-badge" id="pokePopBadge">💗 小贝 隔空戳了戳你！</span>
+        <h3 class="poke-pop-text" id="pokePopText">此刻超级想抱抱你！</h3>
+        <div class="poke-pop-actions">
+          <button type="button" class="btn-jelly" id="pokeBackBtn" style="padding:11px 22px; font-size:0.9rem;">💞 回戳一下！</button>
+          <button type="button" class="btn-cream" id="pokeCloseBtn" style="padding:11px 18px; font-size:0.88rem;">甜到心里啦 ✨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Photo Lightbox Viewer -->
+    <div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="拍立得照片大图预览">
+      <div class="lightbox-card">
+        <button type="button" class="settings-close-btn lightbox-close" id="closeLightboxBtn" aria-label="关闭预览">✕</button>
+        <div class="lightbox-img-frame" id="lightboxImgFrame">
+          <img id="lightboxImg" alt="情侣拍立得大图" />
+        </div>
+        <div class="lightbox-footer">
+          <div>
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+            <small id="lightboxMeta" style="color:var(--ink-muted); font-weight:600;"></small>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-jelly" id="lightboxLikeBtn" style="padding:9px 16px; font-size:0.86rem;">💗 <span id="lightboxLikes">1</span></button>
+            <button type="button" class="btn-cream" id="lightboxDelBtn" style="padding:9px 14px; font-size:0.84rem;">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Space Settings Modal (Edit Room Code / Change Password / Delete Space) -->
+    <div class="space-settings-backdrop" id="spaceSettingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="spaceSettingsTitle">
+      <div class="space-settings-card">
+        <div class="space-panel-head">
+          <h3 id="spaceSettingsTitle">⚙️ 私有空间安全设置</h3>
+          <button type="button" class="settings-close-btn" id="closeSettingsBtn" aria-label="关闭设置">✕</button>
+        </div>
+
+        <div class="settings-tabs" role="tablist">
+          <button type="button" class="settings-tab active" data-stab="room" role="tab" aria-selected="true">✏️ 改暗号与资料</button>
+          <button type="button" class="settings-tab" data-stab="password" role="tab" aria-selected="false">🔑 修改密码</button>
+          <button type="button" class="settings-tab danger-tab" data-stab="delete" role="tab" aria-selected="false">🗑️ 删除空间</button>
+        </div>
+
+        <div class="space-alert" id="settingsAlert" hidden role="alert"></div>
+
+        <!-- Tab 1: Edit Room Code, Nicknames & Anniversary Date -->
+        <form class="gate-form" id="updateRoomForm">
+          <div class="field-group">
+            <label for="editRoomCode">新房间暗号（2–32 位，修改后邀请链接同步更新）</label>
+            <input type="text" id="editRoomCode" class="field-input" required minlength="2" maxlength="32" />
+          </div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="editPartnerA">左边主角昵称</label>
+              <input type="text" id="editPartnerA" class="field-input" required maxlength="16" />
+            </div>
+            <div class="field-group">
+              <label for="editPartnerB">右边宝贝昵称</label>
+              <input type="text" id="editPartnerB" class="field-input" required maxlength="16" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="editStartDate">在一起的日期</label>
+            <input type="date" id="editStartDate" class="field-input" required />
+          </div>
+          <button type="submit" class="btn-jelly" style="width:100%;">💾 保存暗号与空间资料</button>
+        </form>
+
+        <!-- Tab 2: Change Password -->
+        <form class="gate-form" id="changePassForm" hidden>
+          <div class="field-group">
+            <label for="oldPassInput">当前私有密码</label>
+            <input type="password" id="oldPassInput" class="field-input" placeholder="输入当前密码进行验证" required minlength="4" maxlength="40" />
+          </div>
+          <div class="field-group">
+            <label for="newPassInput">新私有密码（至少 4 位）</label>
+            <input type="password" id="newPassInput" class="field-input" placeholder="设置新的专属密码" required minlength="4" maxlength="40" />
+          </div>
+          <div class="field-group">
+            <label for="confirmPassInput">确认新密码</label>
+            <input type="password" id="confirmPassInput" class="field-input" placeholder="再输入一次新密码" required minlength="4" maxlength="40" />
+          </div>
+          <button type="submit" class="btn-jelly" style="width:100%;">🔑 确认修改私有密码</button>
+        </form>
+
+        <!-- Tab 3: Permanently Delete Space -->
+        <form class="gate-form" id="deleteSpaceForm" hidden>
+          <div class="danger-notice">
+            <strong>⚠️ 不可恢复操作提示</strong>
+            <p>删除后，房间 <strong id="deleteRoomEcho">#woobb-520</strong> 及其全部私密纸条、互动次数和私有清单将被<strong>永久清空</strong>，无法找回。</p>
+          </div>
+          <div class="field-group">
+            <label for="deleteConfirmRoom">请输入当前房间暗号 <strong id="deleteRoomHint" style="color:var(--rose-deep);"></strong> 以确认</label>
+            <input type="text" id="deleteConfirmRoom" class="field-input" placeholder="准确输入当前房间暗号" required autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="deleteConfirmPass">输入当前私有密码验证权限</label>
+            <input type="password" id="deleteConfirmPass" class="field-input" placeholder="输入当前空间密码" required minlength="4" maxlength="40" />
+          </div>
+          <button type="submit" class="btn-danger-jelly" style="width:100%;">🗑️ 确认永久删除此私有空间</button>
+        </form>
       </div>
     </div>
   </div>
