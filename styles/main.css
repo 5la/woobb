@@ -5223,3 +5223,882 @@ section {
     font-size: 0.78rem;
   }
 }
+
+
+/* ==========================================================================
+   DYNAMIC LOVE POKE BUBBLE STAGE & SPACE SETTINGS MODAL
+   ========================================================================== */
+
+.poke-style-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.poke-style-row .mood-mini-btn.active {
+  background: linear-gradient(135deg, #ff5c8a, #ff9a76);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 14px -4px rgba(255, 92, 138, 0.48);
+}
+
+/* Micro-Jelly Screen Wobble when Poked */
+.space-shell.poke-wobble {
+  animation: pokeJellyWobble 0.48s var(--ease-spring);
+}
+
+@keyframes pokeJellyWobble {
+  0% { transform: scale(1) rotate(0deg); }
+  22% { transform: scale(1.014, 0.988) rotate(-0.55deg); }
+  48% { transform: scale(0.992, 1.012) rotate(0.55deg); }
+  74% { transform: scale(1.006, 0.996) rotate(-0.25deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Full-Screen Floating Love Bubble Stage */
+.love-poke-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1650;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(255, 198, 220, 0.34), rgba(59, 25, 41, 0.22));
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+.poke-shockwave {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 92, 138, 0.65);
+  box-shadow: 0 0 36px rgba(255, 133, 168, 0.45);
+  pointer-events: none;
+  animation: pokeWaveExpand 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.poke-shockwave.ring-b {
+  border-color: rgba(255, 184, 108, 0.68);
+  animation-delay: 0.18s;
+}
+
+@keyframes pokeWaveExpand {
+  0% { transform: scale(0.35); opacity: 0.95; }
+  100% { transform: scale(5.4); opacity: 0; }
+}
+
+.poke-bubbles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.love-soap-bubble {
+  position: absolute;
+  bottom: -90px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92), rgba(255, 194, 218, 0.48) 56%, rgba(255, 122, 162, 0.28) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset -6px -8px 14px rgba(255, 92, 138, 0.18),
+    inset 6px 6px 12px rgba(255, 255, 255, 0.8),
+    0 12px 26px rgba(232, 62, 112, 0.22);
+  animation: soapBubbleFloat var(--dur, 3.2s) cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}
+
+@keyframes soapBubbleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.45);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.96;
+  }
+  55% {
+    transform: translate3d(var(--drift, 28px), -54vh, 0) scale(1.06);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 28px) * -0.8), -108vh, 0) scale(1.22);
+    opacity: 0;
+  }
+}
+
+/* Center-Stage Glossy Love Pop Card */
+.love-poke-popup {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 440px);
+  border-radius: 36px;
+  padding: 34px 28px 28px;
+  text-align: center;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(255, 237, 244, 0.95));
+  border: 2px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 32px 72px -14px rgba(232, 62, 112, 0.45),
+    0 0 0 8px rgba(255, 133, 168, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: pokeCardPop 0.58s var(--ease-spring) forwards;
+}
+
+@keyframes pokeCardPop {
+  0% { opacity: 0; transform: scale(0.45) translateY(36px) rotate(-5deg); }
+  62% { opacity: 1; transform: scale(1.06) translateY(-6px) rotate(1.5deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+}
+
+.poke-pop-emblem {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff7aa2, #ff5c8a 58%, #ff9a76 100%);
+  box-shadow: 0 16px 34px rgba(255, 71, 126, 0.42), inset 0 4px 10px rgba(255, 255, 255, 0.65);
+  display: grid;
+  place-items: center;
+  font-size: 2.85rem;
+  animation: heartThump 1s ease-in-out infinite;
+}
+
+.poke-pop-badge {
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--rose-pale);
+  color: var(--rose-deep);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.poke-pop-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.26rem, 2.5vw, 1.62rem);
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.poke-pop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Space Settings Modal */
+.space-settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  background: rgba(59, 25, 41, 0.34);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.space-settings-card {
+  width: min(100%, 540px);
+  max-height: 90svh;
+  overflow-y: auto;
+  border-radius: 34px;
+  padding: clamp(22px, 3.6vw, 34px);
+  background: #fffdf9;
+  border: 2px solid rgba(255, 133, 168, 0.32);
+  box-shadow: 0 32px 72px -16px rgba(59, 25, 41, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: panelFadeIn 0.35s var(--ease-spring);
+}
+
+.settings-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff0f5;
+  color: var(--rose-deep);
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.settings-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 20px;
+  background: #fff2f6;
+  border: 1px solid var(--border-rose);
+}
+
+.settings-tab {
+  padding: 9px 8px;
+  border-radius: 15px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  transition: all 0.25s var(--ease-spring);
+}
+
+.settings-tab.active {
+  background: linear-gradient(135deg, #ff5c8a, #ff9a76);
+  color: #fff;
+  box-shadow: 0 6px 14px -4px rgba(255, 92, 138, 0.45);
+}
+
+.settings-tab.danger-tab.active {
+  background: linear-gradient(135deg, #dc2626, #f43f5e);
+}
+
+.danger-notice {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #fff1f2;
+  border: 1.5px solid #fda4af;
+  color: #9f1239;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.danger-notice strong {
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.btn-danger-jelly {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #e11d48, #ef4444);
+  box-shadow: 0 12px 24px -6px rgba(225, 29, 72, 0.45);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.btn-danger-jelly:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 30px -6px rgba(225, 29, 72, 0.58);
+}
+
+@media (max-width: 640px) {
+  .settings-tab {
+    font-size: 0.74rem;
+    padding: 8px 4px;
+  }
+
+  .love-poke-popup {
+    padding: 26px 20px 22px;
+  }
+}
+
+
+/* ==========================================================================
+   PRIVATE COUPLE SPACE — 5-MODULE SUITE (ALBUM / COUNTDOWNS / BLIND QA / RITUALS)
+   ========================================================================== */
+
+.space-module-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  padding: 8px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow: var(--shadow-soft);
+}
+
+.space-mod-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  transition: all 0.28s var(--ease-spring);
+}
+
+.space-mod-tab:hover {
+  background: rgba(255, 92, 138, 0.08);
+  color: var(--rose-deep);
+}
+
+.space-mod-tab.active {
+  background: linear-gradient(135deg, #ff5c8a, #ff9a76);
+  color: #fff;
+  box-shadow: 0 10px 20px -6px rgba(255, 92, 138, 0.48);
+  transform: translateY(-1px);
+}
+
+.space-module-panel {
+  animation: panelFadeIn 0.4s var(--ease-spring);
+}
+
+/* --- Module 2: Couple Polaroid Photo Album --- */
+.album-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.photo-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 196px;
+  border-radius: 24px;
+  border: 2px dashed rgba(255, 92, 138, 0.42);
+  background: linear-gradient(155deg, #fffdf9, #fff2f6);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 16px;
+  text-align: center;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-spring);
+}
+
+.photo-dropzone:hover {
+  border-color: var(--rose-primary);
+  transform: scale(1.01);
+}
+
+.photo-drop-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.photo-drop-placeholder strong {
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+}
+
+.photo-drop-placeholder small {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.photo-preview-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.photo-filter-row,
+.anniv-emoji-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.photo-filter-row .mood-mini-btn.active,
+.anniv-emoji-row .mood-mini-btn.active {
+  background: linear-gradient(135deg, #ff5c8a, #ff9a76);
+  color: #fff;
+  border-color: transparent;
+}
+
+.album-polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.album-photo-card {
+  border-radius: 20px;
+  padding: 10px 10px 14px;
+  background: #fffdf9;
+  border: 1.5px solid rgba(255, 133, 168, 0.24);
+  box-shadow: 0 12px 24px -10px rgba(59, 25, 41, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  cursor: pointer;
+  transition: transform 0.32s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.album-photo-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: var(--shadow-float);
+}
+
+.album-thumb-wrap {
+  aspect-ratio: 4 / 3.4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff0f4;
+  position: relative;
+}
+
+.album-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Polaroid Film Filters */
+.pfilter-strawberry img { filter: saturate(1.12) contrast(1.02) sepia(0.06) hue-rotate(-6deg); }
+.pfilter-peach img { filter: saturate(1.16) brightness(1.03) sepia(0.14); }
+.pfilter-cream img { filter: brightness(1.07) contrast(0.95) saturate(0.94); }
+.pfilter-vintage img { filter: grayscale(0.45) sepia(0.28) contrast(1.06); }
+
+.album-photo-caption {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.album-photo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+/* Lightbox Viewer */
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1680;
+  background: rgba(59, 25, 41, 0.56);
+  backdrop-filter: blur(14px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.lightbox-card {
+  position: relative;
+  width: min(100%, 660px);
+  border-radius: 30px;
+  padding: 18px 18px 22px;
+  background: #fffdf9;
+  box-shadow: 0 36px 80px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: panelFadeIn 0.35s var(--ease-spring);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.lightbox-img-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff0f4;
+  max-height: 62svh;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-img-frame img {
+  width: 100%;
+  max-height: 62svh;
+  object-fit: contain;
+}
+
+.lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lightbox-caption {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+/* --- Module 3: Anniversary Countdown Wall --- */
+.anniv-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.anniv-repeat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #fff5f8;
+  border: 1px solid var(--border-rose);
+  cursor: pointer;
+}
+
+.anniv-repeat-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--rose-primary);
+}
+
+.anniv-hero-next {
+  padding: 20px 22px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ff5c8a, #ff9a76);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 16px 32px -10px rgba(255, 92, 138, 0.48);
+}
+
+.anniv-hero-next strong {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  display: block;
+}
+
+.anniv-hero-days {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.anniv-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.anniv-card {
+  padding: 18px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #fffdf9, #fff2f6);
+  border: 1.5px solid var(--border-rose);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.anniv-card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.anniv-ico-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffd8e4, #ffe5d2);
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.anniv-card h4 {
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+}
+
+.anniv-card small {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.anniv-days-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--rose-pale);
+  color: var(--rose-deep);
+  font-weight: 800;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* --- Module 4: Blind Couple Q&A Box --- */
+.qa-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.qa-question-banner {
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fff1f6, #fff6ec);
+  border: 2px dashed rgba(255, 92, 138, 0.36);
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.48;
+}
+
+.qa-status-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.qa-status-box {
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: #fffdf9;
+  border: 1.5px solid var(--border-rose);
+  font-size: 0.84rem;
+}
+
+.qa-status-box.revealed {
+  background: linear-gradient(155deg, #fff5f8, #fff8ee);
+  border-color: var(--rose-soft);
+}
+
+.qa-status-box strong {
+  display: block;
+  color: var(--rose-deep);
+  margin-bottom: 4px;
+}
+
+.qa-answer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qa-archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.qa-archive-item {
+  padding: 16px;
+  border-radius: 20px;
+  background: #fffdf9;
+  border: 1px solid var(--border-rose);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qa-archive-q {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.qa-archive-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.qa-mini-ans {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fff4f8;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.qa-mini-ans strong {
+  display: block;
+  color: var(--rose-deep);
+  margin-bottom: 2px;
+}
+
+/* --- Module 5: Goodmorning/Goodnight Check-in & Starry Wish Jar --- */
+.rituals-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.ritual-banner {
+  padding: 13px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff0f5, #fff5ec);
+  border: 1.5px solid var(--border-rose);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  text-align: center;
+}
+
+.ritual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ritual-slot-card {
+  padding: 18px;
+  border-radius: 22px;
+  background: #fffdf9;
+  border: 1.5px solid var(--border-rose);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ritual-slot-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ritual-slot-head strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.ritual-slot-head small {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.ritual-duo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ritual-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: #f8f0f4;
+  color: var(--ink-muted);
+}
+
+.ritual-badge.checked {
+  background: linear-gradient(135deg, #ff5c8a, #ff9a76);
+  color: #fff;
+}
+
+.wish-jar-stars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.wish-star-card {
+  text-align: left;
+  padding: 14px 15px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #fffdf9, #fff2f8);
+  border: 1.5px solid var(--border-rose);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.25s var(--ease-spring), border-color 0.25s ease;
+}
+
+.wish-star-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rose-primary);
+}
+
+.wish-star-card.done {
+  background: linear-gradient(155deg, #fff5eb, #fff0f5);
+  border-color: var(--butter-gold);
+}
+
+.wish-star-card strong {
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+  line-height: 1.45;
+}
+
+.wish-star-card.done strong {
+  text-decoration: line-through;
+  color: var(--ink-secondary);
+}
+
+.wish-star-card small {
+  font-size: 0.74rem;
+  color: var(--rose-deep);
+  font-weight: 700;
+}
+
+@media (max-width: 1120px) {
+  .album-layout,
+  .anniv-layout,
+  .qa-layout,
+  .rituals-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .album-polaroid-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .space-module-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .space-mod-tab {
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 6px;
+    font-size: 0.74rem;
+    border-radius: 15px;
+  }
+
+  .anniv-cards-grid,
+  .qa-status-duo,
+  .qa-archive-answers,
+  .ritual-grid,
+  .wish-jar-stars {
+    grid-template-columns: 1fr;
+  }
+}
