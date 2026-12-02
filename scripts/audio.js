@@ -10,9 +10,12 @@
   class WoobbAudioEngine {
     constructor() {
       this.ctx = null;
-      this.enabled = false;
+      this.enabled = true;
+      this.userMuted = false;
+      this.unlocked = false;
       this.musicTimer = null;
       this.melodyStep = 0;
+      this._gestureBound = false;
       // Sweet Fmaj7 / Cmaj9 pentatonic music-box lullaby frequencies (Hz)
       this.lullabyNotes = [
         523.25, 659.25, 783.99, 987.77,
@@ -34,10 +37,73 @@
       return this.ctx;
     }
 
+    initAutoPlay(onStateChange) {
+      const ctx = this.ensureContext();
+      this.enabled = true;
+      this.userMuted = false;
+
+      const startNow = (withWelcomeChime = false) => {
+        if (this.userMuted || !this.enabled) return;
+        this.unlocked = true;
+        this.startMusicBox();
+        if (withWelcomeChime) this.playCelebrate(0.45);
+        if (typeof onStateChange === 'function') onStateChange(true, true);
+      };
+
+      if (ctx) {
+        if (ctx.state === 'running') {
+          startNow(false);
+        } else {
+          ctx.resume().then(() => {
+            if (ctx.state === 'running') startNow(false);
+          }).catch(() => {});
+        }
+      }
+
+      if (typeof onStateChange === 'function') {
+        onStateChange(this.enabled, this.unlocked);
+      }
+
+      if (!this._gestureBound) {
+        this._gestureBound = true;
+        const unlock = (e) => {
+          if (e && e.target && e.target.closest && e.target.closest('#soundToggle')) {
+            cleanup();
+            return;
+          }
+          if (this.userMuted || !this.enabled) {
+            cleanup();
+            return;
+          }
+          const c = this.ensureContext();
+          if (!c) {
+            cleanup();
+            return;
+          }
+          c.resume().then(() => {
+            if (c.state === 'running' && !this.userMuted && this.enabled) {
+              startNow(!this.unlocked);
+              cleanup();
+            }
+          }).catch(() => {});
+        };
+        const cleanup = () => {
+          global.removeEventListener('pointerdown', unlock, true);
+          global.removeEventListener('touchstart', unlock, true);
+          global.removeEventListener('keydown', unlock, true);
+        };
+        global.addEventListener('pointerdown', unlock, { capture: true, passive: true });
+        global.addEventListener('touchstart', unlock, { capture: true, passive: true });
+        global.addEventListener('keydown', unlock, { capture: true, passive: true });
+      }
+    }
+
     setEnabled(flag) {
       this.enabled = Boolean(flag);
+      this.userMuted = !this.enabled;
       if (this.enabled) {
         this.ensureContext();
+        this.unlocked = true;
         this.playCelebrate(0.55);
         this.startMusicBox();
       } else {

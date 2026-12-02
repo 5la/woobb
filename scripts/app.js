@@ -97,17 +97,39 @@
       if (preloader) preloader.classList.add('hidden');
     }, hasHashLetter ? 260 : 1050);
 
-    // Sound Toggle
+    // Sound Toggle — Auto-enabled by default with seamless browser gesture unlock
     const soundBtn = $('#soundToggle');
     const soundText = $('#soundToggleText');
+    const syncSoundUI = (playing) => {
+      if (!soundBtn) return;
+      soundBtn.classList.toggle('playing', playing);
+      soundBtn.setAttribute('aria-pressed', String(playing));
+      if (soundText) soundText.textContent = playing ? '八音盒演奏中' : '开启音效';
+    };
+
+    if (Audio()) {
+      Audio().initAutoPlay((enabled) => {
+        syncSoundUI(enabled);
+      });
+    }
+
     if (soundBtn) {
       soundBtn.addEventListener('click', (e) => {
         const playing = Audio() ? Audio().toggle() : false;
-        soundBtn.classList.toggle('playing', playing);
-        soundBtn.setAttribute('aria-pressed', String(playing));
-        if (soundText) soundText.textContent = playing ? '八音盒演奏中' : '心动音效';
+        syncSoundUI(playing);
         addSweetness(6, e.clientX, e.clientY);
         showBanner(playing ? '🎵 已开启 Woobb 浪漫八音盒与心动触感音效' : '🔇 已静音，点击唱片随时恢复');
+      });
+    }
+
+    // Web3.0 Mouse-Follow Spotlight Halo on Glass Bento Cards
+    if (window.matchMedia('(hover: hover)').matches) {
+      $$('.spotlight-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        }, { passive: true });
       });
     }
 
@@ -190,6 +212,10 @@
 
     document.addEventListener('pointerdown', () => ring.classList.add('is-down'));
     document.addEventListener('pointerup', () => ring.classList.remove('is-down'));
+    window.addEventListener('scroll', () => {
+      ring.textContent = '';
+      ring.classList.remove('has-label', 'is-hover');
+    }, { passive: true });
     document.addEventListener('mouseleave', () => {
       visible = false;
       dot.style.opacity = '0';
@@ -404,6 +430,7 @@
       lastBeatTime = 0;
       arena.classList.add('charging');
       crystalBtn.classList.add('charging');
+      if (stageCard) stageCard.classList.add('charging');
       if (vignette) vignette.classList.add('active');
       if (crystalLabel) crystalLabel.textContent = '正在同频...';
       if (whisperBox) whisperBox.textContent = '💓 别松手…正在把“追”与“贝”的心跳连成一线…';
@@ -417,6 +444,7 @@
       charging = false;
       arena.classList.remove('charging');
       crystalBtn.classList.remove('charging');
+      if (stageCard) stageCard.classList.remove('charging');
       if (vignette) vignette.classList.remove('active');
       if (!completedThisHold && progress > 0.25 && whisperBox) {
         whisperBox.textContent = '差一点就 131.4 BPM 啦！再多按住两秒钟试试 💗';
@@ -814,12 +842,22 @@
         ctx.stroke();
       }
 
-      // Foil instruction text
-      ctx.fillStyle = 'rgba(110, 38, 66, 0.85)';
-      ctx.font = '700 14px "Quicksand", "Noto Sans SC", sans-serif';
+      // Foil instruction text (adapts nicely to vertical tarot vs horizontal strip cards)
+      ctx.fillStyle = 'rgba(98, 30, 58, 0.88)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('✨ 按住刮开玫瑰金涂层 · 领取宠爱券 ✨', rect.width / 2, rect.height / 2);
+      if (rect.height > 170) {
+        ctx.font = '700 22px "Quicksand", "Noto Sans SC", sans-serif';
+        ctx.fillText('✨', rect.width / 2, rect.height / 2 - 34);
+        ctx.font = '700 15px "Quicksand", "Noto Sans SC", sans-serif';
+        ctx.fillText('按住刮开玫瑰金涂层', rect.width / 2, rect.height / 2 + 2);
+        ctx.font = '600 13px "Quicksand", "Noto Sans SC", sans-serif';
+        ctx.fillStyle = 'rgba(98, 30, 58, 0.68)';
+        ctx.fillText('解锁专属宠爱兑换券', rect.width / 2, rect.height / 2 + 28);
+      } else {
+        ctx.font = '700 14px "Quicksand", "Noto Sans SC", sans-serif';
+        ctx.fillText('✨ 按住刮开玫瑰金涂层 · 领取宠爱券 ✨', rect.width / 2, rect.height / 2);
+      }
 
       canvas.dataset.ready = '1';
       let scratching = false;
@@ -899,6 +937,18 @@
         addSweetness(6, e.clientX, e.clientY);
       });
     }
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const panel = $('#panel-coupons');
+        if (panel && panel.classList.contains('active')) {
+          $$('.scratch-card:not(.revealed) .scratch-canvas').forEach((c) => { c.dataset.ready = '0'; });
+          initScratchCards(false);
+        }
+      }, 200);
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1509,4 +1559,12 @@
     initPolaroidWall();
     initBalloonLauncher();
   });
+
+  // Expose safe bridge for modular expansion toys
+  window.WoobbCore = {
+    addSweetness,
+    showBanner,
+    switchPlaygroundTab,
+    syncLetterPreview
+  };
 })();
